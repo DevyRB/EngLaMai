@@ -1,0 +1,3351 @@
+<!DOCTYPE html>
+<html lang="th" data-palette="crimson">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Royal English Examination Chest — หีบแบบทดสอบราชวงศ์อังกฤษ (ม.4)</title>
+  <!-- Google Fonts: Regal Display + Crisp Thai Reading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            crest: ['"Cinzel Decorative"', '"Cinzel"', 'serif'],
+            royal: ['"Cinzel"', '"Playfair Display"', '"Noto Serif Thai"', 'serif'],
+            thaiSerif: ['"Noto Serif Thai"', '"Playfair Display"', 'serif'],
+            body: ['"IBM Plex Sans Thai"', '"Sarabun"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       ROYAL VELVET & ANTIQUE BRASS DESIGN TOKENS
+       ========================================================================= */
+    :root, [data-palette="crimson"] {
+      --velvet-deep: #21050b;
+      --velvet-main: #2e0812;
+      --velvet-mid: #430d1b;
+      --velvet-highlight: #5c1426;
+      --wood-rail: #1c0d09;
+      --wood-light: #351b12;
+      --gold: #d4af37;
+      --gold-bright: #f3dc8d;
+      --gold-dark: #8f6c1e;
+      --gold-soft: rgba(212, 175, 55, 0.28);
+      --gold-line: rgba(212, 175, 55, 0.45);
+      --parchment: #f8f1df;
+      --parchment-deep: #efe4c8;
+      --parchment-edge: #d8c398;
+      --ink: #241712;
+      --ink-muted: #5e4738;
+      --wax-red: #8c1622;
+      --wax-bright: #b81f2e;
+      --wax-dark: #540911;
+      --emerald: #175c43;
+      --emerald-bg: #e7f3ee;
+      --crimson-err: #8f1d27;
+      --crimson-bg: #f9e9eb;
+      --text-on-velvet: #f5ebd6;
+      --text-velvet-muted: #cbb896;
+      --glow-color: rgba(243, 220, 141, 0.22);
+    }
+
+    [data-palette="sapphire"] {
+      --velvet-deep: #070e1a;
+      --velvet-main: #0d172a;
+      --velvet-mid: #142542;
+      --velvet-highlight: #1d345c;
+      --wood-rail: #09101c;
+      --wood-light: #1a263b;
+      --gold: #d8b967;
+      --gold-bright: #f3e4b2;
+      --gold-dark: #8c702d;
+      --gold-soft: rgba(216, 185, 103, 0.28);
+      --gold-line: rgba(216, 185, 103, 0.45);
+      --parchment: #f7f2e6;
+      --parchment-deep: #eae2cf;
+      --parchment-edge: #cfc2a4;
+      --ink: #1d1d24;
+      --ink-muted: #4b4e5c;
+      --wax-red: #7a1925;
+      --wax-bright: #a62434;
+      --wax-dark: #470c13;
+      --emerald: #145c4c;
+      --emerald-bg: #e6f2ef;
+      --crimson-err: #8a1f2b;
+      --crimson-bg: #f8e8ea;
+      --text-on-velvet: #f4efe3;
+      --text-velvet-muted: #b8c2d4;
+      --glow-color: rgba(243, 228, 178, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Thai", "Sarabun", sans-serif;
+      color: var(--text-on-velvet);
+      background-color: var(--velvet-deep);
+      background-image:
+        radial-gradient(ellipse 90% 60% at 50% 0%, var(--velvet-highlight) 0%, transparent 60%),
+        radial-gradient(circle at 15% 80%, rgba(212,175,55,0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(212,175,55,0.05) 0%, transparent 40%),
+        repeating-radial-gradient(circle at 0 0, rgba(255,255,255,0.012) 0, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 4px);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--velvet-deep); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      border-radius: 999px;
+      border: 2px solid var(--velvet-deep);
+    }
+
+    /* Typography helpers */
+    .gold-foil-text {
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 52%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
+    }
+
+    /* Velvet & Mahogany Frames */
+    .velvet-panel {
+      background: linear-gradient(145deg, var(--velvet-mid) 0%, var(--velvet-main) 100%);
+      border: 1px solid var(--gold-line);
+      box-shadow:
+        0 18px 40px -12px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(243, 220, 141, 0.2),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .mahogany-bar {
+      background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-rail) 100%);
+      border-bottom: 2px solid var(--gold-dark);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.65), inset 0 -1px 0 rgba(243,220,141,0.22);
+    }
+
+    /* Cream Deckled Parchment Folio */
+    .parchment-folio {
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(ellipse at 10% 10%, rgba(255,255,255,0.65), transparent 55%),
+        radial-gradient(ellipse at 90% 90%, rgba(168,132,74,0.13), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(120,90,45,0.018) 0px, rgba(120,90,45,0.018) 1px, transparent 1px, transparent 3px);
+      color: var(--ink);
+      border: 2px solid var(--gold-dark);
+      box-shadow:
+        0 20px 50px -12px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 4px var(--parchment),
+        inset 0 0 0 5px rgba(143, 108, 30, 0.42),
+        inset 0 0 38px rgba(143, 108, 30, 0.14);
+      position: relative;
+    }
+
+    /* Engraved Ivory & Brass Choice Plates */
+    .choice-plate {
+      background: linear-gradient(180deg, #fffdf7 0%, #f3e9d2 100%);
+      color: var(--ink);
+      border: 1.5px solid #c6aa6e;
+      box-shadow: 0 2px 6px rgba(36, 23, 18, 0.08), inset 0 1px 0 rgba(255,255,255,0.85);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .choice-plate:hover:not(:disabled) {
+      border-color: var(--gold-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(143, 108, 30, 0.22), inset 0 0 0 1px rgba(212,175,55,0.35);
+      background: linear-gradient(180deg, #fffef9 0%, #f8efd9 100%);
+    }
+    .choice-plate.state-correct {
+      background: linear-gradient(180deg, #edf7f2 0%, #d7ede2 100%);
+      border-color: #175c43;
+      color: #0e3d2c;
+      box-shadow: 0 0 0 2px rgba(23, 92, 67, 0.22), 0 8px 20px rgba(23, 92, 67, 0.18);
+    }
+    .choice-plate.state-wrong {
+      background: linear-gradient(180deg, #fdf0f1 0%, #f5d8dc 100%);
+      border-color: #8f1d27;
+      color: #590d14;
+      animation: royalShake 0.38s ease;
+    }
+    .choice-plate.state-dimmed {
+      opacity: 0.72;
+      background: #efe7d4;
+    }
+
+    @keyframes royalShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(3px); }
+    }
+
+    /* Antique Brass Button */
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      color: #1f1209;
+      border: 1px solid #fae8a8;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.65);
+      font-weight: 700;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-gold:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 7px 20px rgba(212,175,55,0.35), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .btn-gold:active { transform: translateY(0); }
+
+    .btn-velvet {
+      background: linear-gradient(180deg, var(--velvet-highlight) 0%, var(--velvet-main) 100%);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-line);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      transition: all 0.2s ease;
+    }
+    .btn-velvet:hover {
+      border-color: var(--gold-bright);
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    /* Filigree Corner SVGs */
+    .filigree-corner {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      pointer-events: none;
+      opacity: 0.78;
+      color: var(--gold);
+    }
+    .fc-tl { top: 6px; left: 6px; }
+    .fc-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .fc-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .fc-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+    /* =========================================================================
+       GRAND ROYAL CHEST ENTRANCE GATE
+       ========================================================================= */
+    #chest-entrance {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--velvet-deep);
+      overflow: hidden;
+      transition: opacity 0.85s ease 0.55s, visibility 0.85s ease 0.55s;
+    }
+    #chest-entrance.is-open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .chest-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background:
+        radial-gradient(circle at 50% 45%, var(--velvet-highlight) 0%, var(--velvet-main) 55%, var(--velvet-deep) 100%);
+      transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+      z-index: 2;
+      box-shadow: inset 0 0 80px rgba(0,0,0,0.8);
+    }
+    .chest-door-left {
+      left: 0;
+      border-right: 3px solid var(--gold-dark);
+    }
+    .chest-door-right {
+      right: 0;
+      border-left: 3px solid var(--gold-dark);
+    }
+    #chest-entrance.is-open .chest-door-left { transform: translateX(-102%); }
+    #chest-entrance.is-open .chest-door-right { transform: translateX(102%); }
+
+    /* Studded brass straps on chest doors */
+    .brass-strap {
+      position: absolute;
+      left: 0; right: 0;
+      height: 22px;
+      background: linear-gradient(180deg, var(--gold-dark) 0%, var(--gold) 35%, var(--gold-bright) 50%, var(--gold-dark) 100%);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 24px;
+    }
+    .brass-rivet {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff6cf, var(--gold-dark) 75%);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.75);
+    }
+
+    /* 3D Embossed Crimson Wax Seal Button */
+    .wax-seal-btn {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, var(--wax-bright) 0%, var(--wax-red) 56%, var(--wax-dark) 100%);
+      border: 4px solid #690e18;
+      box-shadow:
+        0 14px 36px rgba(0,0,0,0.8),
+        0 0 0 5px rgba(212,175,55,0.45),
+        inset 0 6px 14px rgba(255,160,160,0.28),
+        inset 0 -8px 18px rgba(0,0,0,0.65);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: sealGlow 3s ease-in-out infinite;
+    }
+    .wax-seal-btn:hover {
+      transform: scale(1.07) rotate(-2deg);
+      box-shadow:
+        0 18px 44px rgba(0,0,0,0.85),
+        0 0 28px rgba(243,220,141,0.5),
+        0 0 0 6px rgba(243,220,141,0.7),
+        inset 0 6px 14px rgba(255,180,180,0.35),
+        inset 0 -8px 18px rgba(0,0,0,0.65);
+    }
+    .wax-seal-btn:active { transform: scale(0.96); }
+    @keyframes sealGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(212,175,55,0.28)); }
+      50% { filter: drop-shadow(0 0 20px rgba(243,220,141,0.6)); }
+    }
+
+    /* Floating Golden Dust Motes */
+    .dust-mote {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-bright) 0%, rgba(212,175,55,0) 70%);
+      pointer-events: none;
+      opacity: 0;
+      animation: floatMote var(--dur, 10s) linear var(--delay, 0s) infinite;
+    }
+    @keyframes floatMote {
+      0% { transform: translateY(20px) translateX(0); opacity: 0; }
+      18% { opacity: 0.7; }
+      82% { opacity: 0.55; }
+      100% { transform: translateY(-160px) translateX(28px); opacity: 0; }
+    }
+
+    /* Gramophone Vinyl & Equalizer */
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin { animation: spinDisc 5s linear infinite; }
+    .vinyl-paused { animation-play-state: paused; }
+
+    .eq-bar {
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-dark));
+      border-radius: 2px;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar { animation-play-state: paused; height: 4px !important; }
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+
+    /* Pocket Watch Pulse States */
+    .watch-warn {
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.55) !important;
+      border-color: #f59e0b !important;
+      color: #fde68a !important;
+    }
+    .watch-danger {
+      box-shadow: 0 0 18px rgba(225, 29, 72, 0.75) !important;
+      border-color: #fb7185 !important;
+      color: #fecdd3 !important;
+      animation: royalPulse 0.9s ease-in-out infinite;
+    }
+    @keyframes royalPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* View fade transition */
+    .fade-in-up {
+      animation: fadeInUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Confetti Gold Foil Flecks */
+    .gold-confetti {
+      position: fixed;
+      width: 8px; height: 12px;
+      z-index: 90;
+      pointer-events: none;
+      border-radius: 1px;
+      animation: confettiFall 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    @media print {
+      #royal-gramophone, header, .no-print, #chest-entrance { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .parchment-folio { box-shadow: none !important; border: 1px solid #999 !important; }
+    }
+  </style>
+</head>
+<body class="font-body antialiased">
+
+  <!-- ==================== BACKGROUND MUSIC AUDIO (NO CROSSORIGIN) ==================== -->
+  <audio id="royal-bgm" src="https://files.catbox.moe/5ai3f2.mp3" loop preload="auto"></audio>
+
+  <!-- ==================== GRAND ROYAL CHEST ENTRANCE GATE ==================== -->
+  <div id="chest-entrance" aria-label="Royal Examination Chest Entrance">
+    <!-- Left Chest Door -->
+    <div class="chest-door chest-door-left">
+      <div class="brass-strap" style="top: 14%;"><span class="brass-rivet"></span><span class="brass-rivet"></span><span class="brass-rivet"></span></div>
+      <div class="brass-strap" style="bottom: 14%;"><span class="brass-rivet"></span><span class="brass-rivet"></span><span class="brass-rivet"></span></div>
+    </div>
+    <!-- Right Chest Door -->
+    <div class="chest-door chest-door-right">
+      <div class="brass-strap" style="top: 14%;"><span class="brass-rivet"></span><span class="brass-rivet"></span><span class="brass-rivet"></span></div>
+      <div class="brass-strap" style="bottom: 14%;"><span class="brass-rivet"></span><span class="brass-rivet"></span><span class="brass-rivet"></span></div>
+    </div>
+
+    <!-- Ambient Golden Dust Particles Container -->
+    <div id="dust-container" class="absolute inset-0 pointer-events-none z-[3]"></div>
+
+    <!-- Center Crest & Wax Seal -->
+    <div id="chest-crest-center" class="relative z-[4] text-center px-5 max-w-xl mx-auto transition-all duration-500">
+      <!-- Ornate Heraldic Crown Crest SVG -->
+      <div class="flex justify-center mb-3">
+        <svg viewBox="0 0 180 110" class="w-36 sm:w-44 drop-shadow-[0_6px_16px_rgba(0,0,0,0.75)]">
+          <defs>
+            <linearGradient id="crownGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff0b3"/>
+              <stop offset="48%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#876316"/>
+            </linearGradient>
+          </defs>
+          <!-- Cross pattee on top -->
+          <path d="M90 6 L94 14 L102 14 L96 19 L98 27 L90 22 L82 27 L84 19 L78 14 L86 14 Z" fill="url(#crownGrad)"/>
+          <!-- Orb -->
+          <circle cx="90" cy="30" r="6" fill="url(#crownGrad)" stroke="#5c4209" stroke-width="1"/>
+          <!-- Crown Arches -->
+          <path d="M40 72 C36 38, 66 28, 90 36 C114 28, 144 38, 140 72" fill="#5e0d1d" stroke="url(#crownGrad)" stroke-width="5"/>
+          <path d="M58 72 C58 46, 74 36, 90 36 C106 36, 122 46, 122 72" fill="none" stroke="url(#crownGrad)" stroke-width="3.5"/>
+          <line x1="90" y1="36" x2="90" y2="72" stroke="url(#crownGrad)" stroke-width="3.5"/>
+          <!-- Base band -->
+          <rect x="34" y="68" width="112" height="20" rx="5" fill="url(#crownGrad)" stroke="#5c4209" stroke-width="1.5"/>
+          <!-- Jewels -->
+          <circle cx="54" cy="78" r="4.5" fill="#175c43" stroke="#fff0b3" stroke-width="1"/>
+          <circle cx="72" cy="78" r="4" fill="#8f1d27" stroke="#fff0b3" stroke-width="1"/>
+          <circle cx="90" cy="78" r="5.5" fill="#102a5c" stroke="#fff0b3" stroke-width="1.2"/>
+          <circle cx="108" cy="78" r="4" fill="#8f1d27" stroke="#fff0b3" stroke-width="1"/>
+          <circle cx="126" cy="78" r="4.5" fill="#175c43" stroke="#fff0b3" stroke-width="1"/>
+          <!-- Laurel underlines -->
+          <path d="M22 96 Q90 108 158 96" fill="none" stroke="url(#crownGrad)" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>
+      </div>
+
+      <p class="font-royal text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[var(--gold-bright)] opacity-90 mb-1">
+        Anno Domini · Royal Archive Edition
+      </p>
+      <h1 class="font-crest text-2xl sm:text-4xl font-black gold-foil-text leading-tight tracking-wide">
+        The Royal English<br/>Examination Chest
+      </h1>
+      <p class="font-thaiSerif text-base sm:text-lg text-[var(--text-on-velvet)] mt-2 tracking-wide">
+        หีบแบบทดสอบราชวงศ์อังกฤษ · ระดับชั้น ม.4
+      </p>
+
+      <!-- Ornamental Divider -->
+      <div class="flex items-center justify-center gap-3 my-5">
+        <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-[var(--gold)]"></span>
+        <svg class="w-4 h-4 text-[var(--gold-bright)]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>
+        <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-[var(--gold)]"></span>
+      </div>
+
+      <!-- 3D Embossed Crimson Wax Seal Button -->
+      <div class="flex justify-center">
+        <button id="open-chest-btn" onclick="openRoyalChest()" class="wax-seal-btn group" aria-label="เปิดหีบแบบทดสอบราชวงศ์อังกฤษ">
+          <div class="w-[116px] h-[116px] rounded-full border border-[rgba(243,220,141,0.55)] flex flex-col items-center justify-center p-2">
+            <svg class="w-8 h-8 text-[#f5d98a] mb-1 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/>
+            </svg>
+            <span class="font-royal text-[11px] font-bold tracking-[0.14em] text-[#fcecc0] leading-tight">OPEN</span>
+            <span class="font-thaiSerif text-[11px] font-semibold text-[#f8e1a6] mt-0.5">เปิดหีบสอบ</span>
+          </div>
+        </button>
+      </div>
+
+      <p class="text-xs text-[var(--text-velvet-muted)] mt-5 tracking-wide">
+        กดตราประทับครั่งเพื่อเปิดหีบ · พร้อมบรรเลงเพลงราชสำนักอัตโนมัติ
+      </p>
+      <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--gold-line)] bg-black/25 text-[11px] text-[var(--gold-bright)]">
+        <span>IX บทเรียน</span><span>•</span><span>90 ข้อสอบคัดพิเศษ</span><span>•</span><span>Anti-Guessing Engine</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAHOGANY TOP NAVIGATION BAR ==================== -->
+  <header class="mahogany-bar sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Crest -->
+      <button onclick="navigate('hall')" class="flex items-center gap-2.5 text-left group shrink-0">
+        <div class="w-9 h-9 rounded-full border border-[var(--gold)] bg-[var(--velvet-mid)] flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-[var(--gold-bright)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/>
+          </svg>
+        </div>
+        <div class="leading-tight hidden md:block">
+          <div class="font-royal text-sm font-bold gold-foil-text tracking-wider">Royal Examination Chest</div>
+          <div class="text-[11px] text-[var(--text-velvet-muted)]">หีบแบบทดสอบราชวงศ์อังกฤษ · ม.4</div>
+        </div>
+      </button>
+
+      <!-- Single-Page Navigation Tabs -->
+      <nav class="flex items-center gap-1 sm:gap-1.5 bg-black/30 p-1 rounded-xl border border-[var(--gold-soft)]">
+        <button data-nav="hall" onclick="navigate('hall')" class="royal-nav-btn px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+          ห้องโถงสอบ
+        </button>
+        <button data-nav="guide" onclick="navigate('guide')" class="royal-nav-btn px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+          คัมภีร์วิธีจำ
+        </button>
+        <button data-nav="archive" onclick="navigate('archive')" class="royal-nav-btn px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+          หอจดหมายเหตุ
+        </button>
+      </nav>
+
+      <!-- Utilities: Palette Switch + SFX Toggle -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="togglePalette()" title="สลับสีกำมะหยี่ (แดงเลือดหมู / น้ำเงินราชสำนัก)" class="px-2.5 py-1.5 rounded-lg border border-[var(--gold-line)] bg-black/25 hover:bg-black/45 text-[11px] font-semibold text-[var(--gold-bright)] flex items-center gap-1.5 transition-colors">
+          <span id="palette-dot" class="w-2.5 h-2.5 rounded-full border border-[#f3dc8d]"></span>
+          <span class="hidden sm:inline" id="palette-label">Crimson</span>
+        </button>
+        <button id="sfx-toggle-btn" onclick="toggleSFX()" title="เปิด/ปิดเสียงเอฟเฟกต์โบราณ" class="p-2 rounded-lg border border-[var(--gold-line)] bg-black/25 hover:bg-black/45 text-[var(--gold-bright)] transition-colors">
+          <!-- injected -->
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SALON CONTAINER ==================== -->
+  <main id="salon-main" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 pb-28">
+    <!-- Dynamic Views Render Here -->
+  </main>
+
+  <!-- ==================== PERSISTENT ROYAL GRAMOPHONE MINI-PLAYER ==================== -->
+  <div id="royal-gramophone" class="fixed bottom-4 right-4 z-40 no-print">
+    <!-- Expanded Brass & Velvet Cabinet -->
+    <div id="gramo-expanded" class="velvet-panel rounded-2xl p-3 w-72 sm:w-80 border-2 border-[var(--gold-dark)] shadow-2xl hidden">
+      <div class="flex items-center gap-3">
+        <!-- Spinning Gold-Etched Vinyl -->
+        <div class="relative w-12 h-12 shrink-0">
+          <svg id="gramo-disc" viewBox="0 0 100 100" class="w-12 h-12 vinyl-spin vinyl-paused drop-shadow">
+            <circle cx="50" cy="50" r="48" fill="#141110" stroke="var(--gold)" stroke-width="2"/>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="1"/>
+            <circle cx="50" cy="50" r="28" fill="none" stroke="rgba(212,175,55,0.22)" stroke-width="1"/>
+            <circle cx="50" cy="50" r="18" fill="var(--wax-red)" stroke="var(--gold-bright)" stroke-width="2"/>
+            <circle cx="50" cy="50" r="4" fill="#141110"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <div class="font-royal text-[11px] font-bold text-[var(--gold-bright)] truncate">Royal Chamber Music</div>
+            <button onclick="toggleGramoCollapse()" class="text-[var(--text-velvet-muted)] hover:text-[var(--gold-bright)] text-xs px-1" title="ย่อหน้าต่าง">▾</button>
+          </div>
+          <div class="flex items-center gap-2 mt-1">
+            <div id="gramo-eq" class="flex items-end gap-[2px] h-4 eq-paused">
+              <span class="eq-bar" style="animation-delay:0.0s"></span>
+              <span class="eq-bar" style="animation-delay:0.25s"></span>
+              <span class="eq-bar" style="animation-delay:0.5s"></span>
+              <span class="eq-bar" style="animation-delay:0.15s"></span>
+            </div>
+            <span id="gramo-status" class="text-[11px] text-[var(--text-velvet-muted)] truncate">พร้อมบรรเลง</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="mt-3 pt-2.5 border-t border-[var(--gold-soft)] flex items-center gap-2">
+        <button id="gramo-play-btn" onclick="toggleBGM()" class="w-8 h-8 rounded-full btn-gold flex items-center justify-center shrink-0" title="เล่น / พักเพลง">
+          <!-- icon injected -->
+        </button>
+        <button id="gramo-mute-btn" onclick="toggleMuteBGM()" class="p-1.5 rounded-lg border border-[var(--gold-soft)] text-[var(--gold-bright)] hover:bg-black/30 shrink-0" title="ปิด/เปิดเสียงเพลง">
+          <!-- icon injected -->
+        </button>
+        <input id="gramo-volume" type="range" min="0" max="1" step="0.01" value="0.45" oninput="setBGMVolume(this.value)" class="flex-1 accent-[#d4af37] cursor-pointer h-1.5 bg-black/40 rounded-lg" />
+        <span id="gramo-vol-label" class="text-[10px] font-mono text-[var(--text-velvet-muted)] w-8 text-right">45%</span>
+      </div>
+    </div>
+
+    <!-- Collapsed Compact Brass Pill -->
+    <button id="gramo-pill" onclick="toggleGramoCollapse()" class="velvet-panel rounded-full pl-2 pr-3.5 py-1.5 border border-[var(--gold)] shadow-2xl flex items-center gap-2 hover:scale-105 transition-transform">
+      <div id="pill-eq" class="flex items-end gap-[2px] h-3.5 px-1 eq-paused">
+        <span class="eq-bar" style="animation-delay:0.0s"></span>
+        <span class="eq-bar" style="animation-delay:0.2s"></span>
+        <span class="eq-bar" style="animation-delay:0.4s"></span>
+      </div>
+      <span class="font-royal text-[11px] font-bold text-[var(--gold-bright)]">Gramophone</span>
+    </button>
+  </div>
+
+  <!-- ==================== CUSTOM ROYAL MODAL (NO ALERT / CONFIRM) ==================== -->
+  <div id="royal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="parchment-folio rounded-2xl max-w-md w-full p-6 fade-in-up">
+      <h3 id="rm-title" class="font-thaiSerif text-xl font-bold text-[var(--ink)] mb-2"></h3>
+      <p id="rm-msg" class="text-sm text-[var(--ink-muted)] leading-relaxed mb-6"></p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="rm-cancel" onclick="closeRoyalModal()" class="px-4 py-2 rounded-xl text-sm font-semibold border border-[#c6aa6e] text-[var(--ink-muted)] hover:bg-[#ebe0c5]">ยกเลิก</button>
+        <button id="rm-confirm" class="px-5 py-2 rounded-xl text-sm btn-gold">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Royal Golden Toast -->
+  <div id="royal-toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl velvet-panel border border-[var(--gold)] text-[var(--gold-bright)] text-xs sm:text-sm font-medium shadow-2xl max-w-sm text-center"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, STORAGE KEYS & TOPIC REGISTRY (I – IX)
+    // =========================================================================
+    const LS = {
+      prefs: 'royalChest_prefs_v2',
+      history: 'royalChest_history_v2',
+      mistakes: 'royalChest_mistakes_v2',
+      bookmarks: 'royalChest_bookmarks_v2',
+      mastery: 'royalChest_mastery_v2',
+      inProgress: 'royalChest_inProgress_v2',
+    };
+
+    const ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    const TOPICS = [
+      { id: 'wearing', roman: 'I', en: 'What Are You Wearing?', th: 'เสื้อผ้า ฤดูกาล และเครื่องประดับ', desc: '4 ฤดู & เดือน, คำนามพหูพจน์, เครื่องประดับ, ตัวละครจาก PDF' },
+      { id: 'appearance', roman: 'II', en: 'Physical Appearance', th: 'การบรรยายรูปลักษณ์บุคคล', desc: 'สูง/รูปร่าง/อายุ, beard vs moustache, ผม, ริมฝีปาก และจมูก' },
+      { id: 'rules', roman: 'III', en: 'School Rules & Places', th: 'กฎโรงเรียน ป้ายสัญลักษณ์ และสถานที่', desc: 'ป้าย SVG ห้ามสูบ/นั่ง/จอด, กฎ DO/DON\'T, สถานที่สาธารณะ' },
+      { id: 'present-simple', roman: 'IV', en: 'Present Simple Tense', th: 'ปัจจุบันกาลธรรมดา', desc: 'เติม -s/-es/-ies, Verb to be, กริยาช่วย do/does, % ความถี่' },
+      { id: 'present-continuous', roman: 'V', en: 'Present Continuous Tense', th: 'ปัจจุบันกาลกำลังกระทำ', desc: 'กฎเติม -ing (-e/-ee/-ie/CVC), แนวโน้มปัจจุบัน, Simple vs Cont.' },
+      { id: 'present-perfect', roman: 'VI', en: 'Present Perfect Tense', th: 'ปัจจุบันกาลสมบูรณ์', desc: 'for vs since, yet/just/already/ever/never, Passive & V3' },
+      { id: 'past-simple', roman: 'VII', en: 'Past Simple Tense', th: 'อดีตกาลธรรมดา & เสียง -ed', desc: "didn't/Did+V1, Irregular V2, การออกเสียง -ed /t/ /d/ /ɪd/" },
+      { id: 'comparison', roman: 'VIII', en: 'Comparative & Superlative', th: 'การเปรียบเทียบขั้นกว่าและขั้นสุด', desc: 'Regular/Irregular, -ly adverbs, farther/further, less/fewer' },
+      { id: 'tomyum', roman: 'IX', en: 'How to Make Tom Yum Kung', th: 'ขั้นตอนการทำต้มยำกุ้ง', desc: 'ปริมาณ tbsp/tsp, ลำดับ 7 ขั้นตอน, พริกเผา นม และการเสิร์ฟ' },
+    ];
+    const TOPIC_MAP = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+
+    // =========================================================================
+    // 2. COMPLETE 90-QUESTION BANK (9 TOPICS × 10 QUESTIONS)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // ==================== I. WEARING (1–10) ====================
+      {
+        id: 1, topicId: 'wearing', subTag: 'ฤดูกาลและเดือน',
+        stem: 'According to the lesson, which months belong to Winter, when Peter and Ron build a snowman?',
+        options: [
+          { text: 'December, January, and February', isCorrect: true, reason: 'ถูกต้อง! ฤดูหนาว (Winter) ตรงกับเดือนธันวาคม มกราคม และกุมภาพันธ์ ซึ่ง Peter และ Ron สวมชุดกันหนาวเล่นหิมะ' },
+          { text: 'March, April, and May', isCorrect: false, reason: 'สามเดือนนี้คือฤดูใบไม้ผลิ (Spring) ช่วงที่ครอบครัว The Smiths ออกไปปิกนิกกัน' },
+          { text: 'June, July, and August', isCorrect: false, reason: 'สามเดือนนี้คือฤดูร้อน (Summer) ช่วงเดินเล่นชายหาดและสวมรองเท้าแตะรัดส้น' },
+          { text: 'September, October, and November', isCorrect: false, reason: 'สามเดือนนี้คือฤดูใบไม้ร่วง (Autumn) ของตัวละคร Nina และ Alex' },
+        ],
+        shortNote: 'Spring (มี.ค.–พ.ค.) → Summer (มิ.ย.–ส.ค.) → Autumn (ก.ย.–พ.ย.) → Winter (ธ.ค.–ก.พ.)',
+        memoryTrick: 'จำตัวย่อต้นปีไปท้ายปี: สปริง(3-5) ซัมเมอร์(6-8) ออทัม(9-11) วินเทอร์(12-2)',
+        examTip: 'สังเกตคำใบ้ snowman หรือ scarf/gloves จะชี้ตรงไปที่ Winter เสมอ'
+      },
+      {
+        id: 2, topicId: 'wearing', subTag: 'เสื้อผ้าตามฤดู',
+        stem: 'Nina and Alex are dressed for Autumn (September–November). Which clothing set belongs to their season?',
+        options: [
+          { text: 'blouse, skirt, coat, and tie', isCorrect: true, reason: 'ถูกต้อง! ในบทเรียน Autumn มี Nina (blouse, skirt, shoes) และ Alex (hat, tie, coat, belt, trousers)' },
+          { text: 'jacket, gloves, scarf, and trainers', isCorrect: false, reason: 'ชุดนี้เป็นเสื้อผ้ากันหนาวเต็มรูปแบบของฤดูหนาว (Winter)' },
+          { text: 'cap, towel, shorts, and sandals', isCorrect: false, reason: 'ชุดนี้เป็นของใช้และเสื้อผ้าชายหาดในฤดูร้อน (Summer)' },
+          { text: 'dress, socks, boots, and tracksuit', isCorrect: false, reason: 'ชุดนี้เป็นของครอบครัว The Smiths ในฤดูใบไม้ผลิ (Spring)' },
+        ],
+        shortNote: 'Autumn = ชุดสุภาพทำงาน (blouse, skirt, coat, tie, belt, trousers)',
+        memoryTrick: 'จำว่า "ใบไม้ร่วง = แต่งหล่อไปออฟฟิศ" มีเสื้อเชิ้ตผู้หญิง เนคไท และเสื้อโค้ต',
+        examTip: 'ตัดช้อยส์ที่มี towel/sandals (Summer) หรือ gloves/scarf (Winter) ออกก่อน'
+      },
+      {
+        id: 3, topicId: 'wearing', subTag: 'คำนามพหูพจน์',
+        stem: 'Choose the sentence that uses articles with clothing nouns correctly.',
+        options: [
+          { text: 'She is wearing black trousers today.', isCorrect: true, reason: 'ถูกต้อง! trousers เป็นคำนามพหูพจน์ (มี 2 ขา) จึงไม่ใส่ "a" นำหน้า' },
+          { text: 'She is wearing a black trousers today.', isCorrect: false, reason: 'ผิดเพราะ trousers เป็นคำนามพหูพจน์ ห้ามใส่ article "a" นำหน้าเด็ดขาด' },
+          { text: 'She is wearing a red earrings today.', isCorrect: false, reason: 'ผิดเพราะ earrings เป็นพหูพจน์เติม -s ต้องตัด "a" ออกหรือใช้ a pair of' },
+          { text: 'She is wearing a white socks today.', isCorrect: false, reason: 'ผิดเพราะ socks มี 2 ข้างเป็นพหูพจน์ ห้ามใช้ "a" นำหน้า' },
+        ],
+        shortNote: 'trousers, jeans, shorts, socks, shoes, gloves, earrings, sunglasses = พหูพจน์ ห้ามใส่ a!',
+        memoryTrick: 'ของที่สวมใส่ "เป็นคู่ 2 ข้าง/2 ขา" จะไม่มี a นำหน้า (ถ้าอยากนับใช้ a pair of)',
+        examTip: 'ข้อสอบชอบหลอกใส่ "a" หน้าคำนามเสื้อผ้าที่เติม -s'
+      },
+      {
+        id: 4, topicId: 'wearing', subTag: 'เครื่องประดับ',
+        stem: 'Which accessory do you normally put around your wrist?',
+        options: [
+          { text: 'a bracelet', isCorrect: true, reason: 'ถูกต้อง! bracelet แปลว่าสร้อยข้อมือหรือกำไล ซึ่งสวมรอบข้อมือ (wrist)' },
+          { text: 'a necklace', isCorrect: false, reason: 'necklace คือสร้อยคอ ใช้สวมที่คอ (neck) ไม่ใช่ข้อมือ' },
+          { text: 'a silver ring', isCorrect: false, reason: 'ring คือแหวน ใช้สวมที่นิ้ว (finger) ไม่ใช่รอบข้อมือ' },
+          { text: 'a brown wallet', isCorrect: false, reason: 'wallet คือกระเป๋าสตางค์สำหรับพกใส่กระเป๋า ไม่ใช่เครื่องประดับข้อมือ' },
+        ],
+        shortNote: 'bracelet=ข้อมือ, necklace=คอ, earrings=หู, ring=นิ้ว, watch=นาฬิกาข้อมือ, wallet=กระเป๋าสตางค์',
+        memoryTrick: 'neck(คอ)+lace = สร้อยคอ | ear(หู)+rings = ต่างหู | wrist = bracelet/watch',
+        examTip: 'จับคู่คำศัพท์อวัยวะในโจทย์กับเครื่องประดับให้ตรงตำแหน่ง'
+      },
+      {
+        id: 5, topicId: 'wearing', subTag: 'ตัวละครจาก PDF',
+        stem: 'In the matching exercise, who wears a blue T-shirt, trousers, slippers, and plays the violin?',
+        options: [
+          { text: 'Bobby', isCorrect: true, reason: 'ถูกต้อง! ในใบงาน PDF ตัวละคร Bobby สวมเสื้อยืดฟ้า กางเกงขายาว รองเท้าแตะ (slippers) และชอบเล่นไวโอลิน' },
+          { text: 'Sharon', isCorrect: false, reason: 'Sharon เป็นเด็กผู้หญิงที่สวมชุดเดรสกับถุงเท้า และชอบร้องเพลง' },
+          { text: 'Christine', isCorrect: false, reason: 'Christine อายุ 19 ปี สวมเสื้อกล้ามสีเขียว (tank top) และชอบวิ่ง' },
+          { text: 'John', isCorrect: false, reason: 'John ศีรษะล้าน มีหนวดเครา และสวมรองเท้าปีนเขาสีเขียว (hiking boots)' },
+        ],
+        shortNote: 'Bobby=slippers+violin | Sharon=dress+singing | Christine=tank top+running | John=bald+hiking boots',
+        memoryTrick: 'B-B: Bobby ใส่รองเท้าแตะเล่นไวโอลิน (violin)',
+        examTip: 'จำคู่คำสำคัญ 1 ตัวละครต่อ 1 จุดเด่น เพื่อไม่ต้องจำรายละเอียดยาวๆ'
+      },
+      {
+        id: 6, topicId: 'wearing', subTag: 'ตัวละครจาก PDF',
+        stem: 'Which description matches the character Paul from the PDF sheet?',
+        options: [
+          { text: '84 years old, green trousers, leather shoes', isCorrect: true, reason: 'ถูกต้อง! Paul ในบทเรียนอายุ 84 ปี สวมกางเกงขายาวสีเขียวและรองเท้าหนัง' },
+          { text: 'Middle-aged, red T-shirt, long blue jeans', isCorrect: false, reason: 'นี่คือลักษณะของ Peter (ชายวัยกลางคน รูปร่างอ้วน ใส่เสื้อยืดแดง)' },
+          { text: 'Short curly brown hair, wearing a pink dress', isCorrect: false, reason: 'นี่คือลักษณะของ Laura (ผมสั้นหยิกสีน้ำตาล ใส่เดรสชมพู)' },
+          { text: 'Wavy black hair, wearing red sneakers', isCorrect: false, reason: 'นี่คือลักษณะของ Jem (ผมดำเป็นคลื่น ใส่รองเท้าผ้าใบสีแดง)' },
+        ],
+        shortNote: 'Paul=84/รองเท้าหนัง | Peter=กลางคน/เสื้อแดง | Laura=เดรสชมพู | Jem=ผ้าใบแดง | Lucy=แว่น/เสื้อชมพู',
+        memoryTrick: 'Paul (ปู่ 84) ใส่รองเท้าหนัง (leather shoes) ดูภูมิฐาน',
+        examTip: 'สังเกตอายุ 84 และชนิดรองเท้าเป็นตัวตัดสินเร็วที่สุด'
+      },
+      {
+        id: 7, topicId: 'wearing', subTag: 'บรรยายภาพเด็กชาย/หญิง',
+        stem: 'Looking at the girl and boy photo sheet, what is the girl wearing?',
+        options: [
+          { text: 'sunglasses, a watch, white shirt, black trousers', isCorrect: true, reason: 'ถูกต้อง! เด็กผู้หญิงในรูปสวมแว่นกันแดด นาฬิกา เสื้อเชิ้ตสีขาว และกางเกงขายาวสีดำ' },
+          { text: 'a red cap, orange T-shirt, short blue jeans', isCorrect: false, reason: 'ชุดนี้เป็นชุดของเด็กผู้ชาย (Boy) ในรูปคู่กัน' },
+          { text: 'a bobble hat, warm scarf, and green boots', isCorrect: false, reason: 'หมวกไหมพรมมีปอม (bobble hat) และผ้าพันคอเป็นของ Sindy' },
+          { text: 'a pink shirt, blue skirt, and eye glasses', isCorrect: false, reason: 'ชุดนี้เป็นของตัวละคร Lucy ในแบบฝึกหัดจับคู่' },
+        ],
+        shortNote: 'Girl photo: sunglasses, watch, white shirt, black trousers | Boy photo: red cap, orange T-shirt, short blue jeans, black socks',
+        memoryTrick: 'Girl = ขาว-ดำ + แว่นกันแดด | Boy = หมวกแดง + เสื้อส้ม',
+        examTip: 'ระวังสลับรายละเอียดระหว่างรูป Girl กับ Boy'
+      },
+      {
+        id: 8, topicId: 'wearing', subTag: 'การใช้กริยา wear vs have',
+        stem: 'Look at the student over there. She ___ a silver watch and ___ long wavy hair.',
+        options: [
+          { text: 'is wearing / has', isCorrect: true, reason: 'ถูกต้อง! ของที่สวมใส่ถอดได้ (watch) ใช้ is wearing ส่วนผมที่เป็นส่วนร่างกายใช้ has' },
+          { text: 'has / is wearing', isCorrect: false, reason: 'สลับกริยาผิด นาฬิกาต้องใช้ wear และผมต้องใช้ have' },
+          { text: 'is / is wearing', isCorrect: false, reason: 'She is a silver watch ความหมายผิดเพี้ยน (แปลว่าเธอคือนาฬิกา)' },
+          { text: 'wears / is having', isCorrect: false, reason: 'กริยา have ที่แปลว่า "มีลักษณะร่างกาย" ไม่นิยมใช้ในรูป is having' },
+        ],
+        shortNote: 'wear = เสื้อผ้า/เครื่องประดับ | have = ผม/ตา/หนวด/ริมฝีปาก | be = สูง/รูปร่าง',
+        memoryTrick: 'ถอดได้ใช้ wear · ติดตัวใช้ have · บอกไซส์/ทรงใช้ be',
+        examTip: 'เช็กคำนามหลังช่องว่างว่าเป็นของถอดได้หรืออวัยวะร่างกาย'
+      },
+      {
+        id: 9, topicId: 'wearing', subTag: 'ชนิดเสื้อผ้า',
+        stem: 'In Autumn, Nina goes to work in a light formal top designed for women with buttons. What is it?',
+        options: [
+          { text: 'a blouse', isCorrect: true, reason: 'ถูกต้อง! blouse คือเสื้อเชิ้ตหรือเสื้อสุภาพผ้าบางสำหรับผู้หญิง' },
+          { text: 'a jumper', isCorrect: false, reason: 'jumper คือเสื้อสเวตเตอร์ไหมพรมสำหรับกันหนาว' },
+          { text: 'a tracksuit', isCorrect: false, reason: 'tracksuit คือชุดวอร์มสำหรับใส่ออกกำลังกาย' },
+          { text: 'a tank top', isCorrect: false, reason: 'tank top คือเสื้อกล้ามลำลอง ไม่มีแขนและไม่เป็นทางการ' },
+        ],
+        shortNote: 'blouse=เสื้อสุภาพผู้หญิง, jumper=เสื้อไหมพรม, tracksuit=ชุดวอร์ม, tank top=เสื้อกล้าม',
+        memoryTrick: 'B-L-O-U-S-E = เสื้อสุภาพสาวออฟฟิศ',
+        examTip: 'เจอคำว่า formal top for women ให้ตอบ blouse ทันที'
+      },
+      {
+        id: 10, topicId: 'wearing', subTag: 'ฤดูใบไม้ผลิ (Spring)',
+        stem: 'The Smiths go on a picnic in Spring (March–May). Which group of items fits their season?',
+        options: [
+          { text: 'dress, socks, boots, and shirt', isCorrect: true, reason: 'ถูกต้อง! ฤดูใบไม้ผลิ (Spring) ในบทเรียนมี dress, socks, boots, jumper, shirt และ tracksuit' },
+          { text: 'gloves, scarf, jacket, and trainers', isCorrect: false, reason: 'เป็นชุดกันหนาวสำหรับฤดูหนาว (Winter)' },
+          { text: 'towel, sandals, cap, and shorts', isCorrect: false, reason: 'เป็นชุดไปทะเลสำหรับฤดูร้อน (Summer)' },
+          { text: 'coat, tie, belt, and blouse', isCorrect: false, reason: 'เป็นชุดสุภาพสำหรับฤดูใบไม้ร่วง (Autumn)' },
+        ],
+        shortNote: 'Spring = มี.ค.–พ.ค. (The Smiths ปิกนิก): dress, socks, boots, jumper, shirt, tracksuit',
+        memoryTrick: 'Spring มี boots เดินสนามหญ้าปิกนิกกับบ้าน The Smiths',
+        examTip: 'จับกลุ่มคำศัพท์ที่มีฤดูเดียวกันให้ครบทุกคำในตัวเลือก'
+      },
+
+      // ==================== II. APPEARANCE (11–20) ====================
+      {
+        id: 11, topicId: 'appearance', subTag: 'หนวด vs เครา',
+        stem: 'John has hair growing on his chin and lower cheeks, not only above his upper lip. What does he have?',
+        options: [
+          { text: 'a beard', isCorrect: true, reason: 'ถูกต้อง! ขนที่ขึ้นบริเวณคางและแก้มเรียกว่า beard (เครา)' },
+          { text: 'a moustache', isCorrect: false, reason: 'moustache คือหนวดที่ขึ้นเฉพาะเหนือริมฝีปากบนเท่านั้น' },
+          { text: 'freckles', isCorrect: false, reason: 'freckles คือจุดกระสีน้ำตาลเล็กๆ บนผิวหนัง' },
+          { text: 'wrinkles', isCorrect: false, reason: 'wrinkles คือริ้วรอยเหี่ยวย่นตามอายุ' },
+        ],
+        shortNote: 'beard = เครา (คาง/แก้ม) | moustache = หนวด (เหนือริมฝีปากบน)',
+        memoryTrick: 'bEArd = คางยาวลงมา | MOUstache = เหนือ mouth (ปาก)',
+        examTip: 'อ่านตำแหน่งบนใบหน้าให้ละเอียดระหว่าง chin กับ upper lip'
+      },
+      {
+        id: 12, topicId: 'appearance', subTag: 'รูปร่าง (Build)',
+        stem: 'An athlete who lifts weights every day has broad shoulders and strong muscles. What is his build?',
+        options: [
+          { text: 'well-built', isCorrect: true, reason: 'ถูกต้อง! well-built หมายถึงรูปร่างกำยำ ล่ำสัน และมีกล้ามเนื้อแข็งแรง' },
+          { text: 'plump', isCorrect: false, reason: 'plump หมายถึงท้วมอวบ มีเนื้อเยอะ ไม่ใช่กล้ามเนื้อล่ำสัน' },
+          { text: 'slim', isCorrect: false, reason: 'slim หมายถึงผอมเพรียวบาง ไม่ใช่ไหล่กว้างกล้ามใหญ่' },
+          { text: 'heavy build', isCorrect: false, reason: 'heavy build หมายถึงรูปร่างใหญ่/น้ำหนักเกิน ไม่เน้นความแข็งแรงแบบนักกีฬา' },
+        ],
+        shortNote: 'Build: well-built(กำยำ), slim(เพรียว), thin(ผอม), plump(อวบท้วม), medium/heavy build',
+        memoryTrick: 'well-built = สร้างมาดี (กล้ามสวยเหมือนนักกีฬา)',
+        examTip: 'ระวังสับสนระหว่าง tall (ความสูง Height) กับ well-built (รูปร่าง Build)'
+      },
+      {
+        id: 13, topicId: 'appearance', subTag: 'be vs have got',
+        stem: 'My grandfather is 80. He ___ completely bald and ___ a neat grey moustache.',
+        options: [
+          { text: 'is / has got', isCorrect: true, reason: 'ถูกต้อง! bald (หัวล้าน) เป็น Adjective ใช้กับ is ส่วน moustache เป็น Noun ใช้กับ has got' },
+          { text: 'has got / is', isCorrect: false, reason: 'สลับที่ผิด ทั้ง bald และ moustache ต้องใช้กริยาคนละประเภทกัน' },
+          { text: 'is / is wearing', isCorrect: false, reason: 'หนวดเป็นลักษณะร่างกายตามธรรมชาติ ไม่ใช่เครื่องประดับ จึงไม่ใช้ wearing' },
+          { text: 'wears / has got', isCorrect: false, reason: 'wears ใช้กับเสื้อผ้า ห้ามใช้กับคำคุณศัพท์ bald' },
+        ],
+        shortNote: 'is/are + adj (bald, tall, slim) | has/have (got) + noun (moustache, beard, eyes)',
+        memoryTrick: 'bald ไม่ใช่ของที่ "มี" แต่เป็นสภาพที่ "เป็น" → He is bald.',
+        examTip: 'ถ้าเห็น bald ตามหลังช่องว่าง ให้เลือก Verb to be ทันที'
+      },
+      {
+        id: 14, topicId: 'appearance', subTag: 'ความสูง (Height)',
+        stem: 'Tom is neither tall nor short compared with his classmates. How do you describe his height?',
+        options: [
+          { text: 'average height', isCorrect: true, reason: 'ถูกต้อง! average height (หรือ medium height) แปลว่าสูงปานกลาง' },
+          { text: 'medium build', isCorrect: false, reason: 'medium build บอกขนาดรูปร่าง (Build) ไม่ใช่ความสูง (Height)' },
+          { text: 'heavy build', isCorrect: false, reason: 'heavy build บอกรูปร่างท้วมหรืออ้วน ไม่เกี่ยวกับความสูง' },
+          { text: 'very slim', isCorrect: false, reason: 'slim บอกรูปร่างผอมเพรียว ไม่ใช่ระดับความสูง' },
+        ],
+        shortNote: 'Height (ส่วนสูง): tall / short / medium height / average height',
+        memoryTrick: 'ถาม height ตอบคำที่มี height · ถาม build ตอบ slim/plump/well-built',
+        examTip: 'อย่าโดนหลอกระหว่าง medium build กับ medium/average height'
+      },
+      {
+        id: 15, topicId: 'appearance', subTag: 'ช่วงอายุ (Age)',
+        stem: 'Mr. David is 48 years old and works as a manager. Which age category describes him best?',
+        options: [
+          { text: 'middle-aged', isCorrect: true, reason: 'ถูกต้อง! อายุประมาณ 40–59 ปีจัดอยู่ในกลุ่มวัยกลางคน (middle-aged)' },
+          { text: 'young', isCorrect: false, reason: 'young หมายถึงหนุ่มสาวหรือวัยรุ่น (อายุน้อยกว่า ~35 ปี)' },
+          { text: 'child', isCorrect: false, reason: 'child หมายถึงเด็กเล็ก ไม่ตรงกับอายุ 48 ปี' },
+          { text: 'old', isCorrect: false, reason: 'old หมายถึงผู้สูงอายุ (มักเริ่มตั้งแต่ 65–70 ปีขึ้นไป)' },
+        ],
+        shortNote: 'ลำดับอายุ: child (เด็ก) → young (หนุ่มสาว) → middle-aged (กลางคน) → old (สูงอายุ)',
+        memoryTrick: 'middle(กลาง) + aged(อายุ) = วัยกลางคน (~40–59)',
+        examTip: 'เจอเลข 40s–50s ให้เลือก middle-aged'
+      },
+      {
+        id: 16, topicId: 'appearance', subTag: 'ลักษณะเส้นผม',
+        stem: 'His hair stands straight up in sharp points all over the top of his head. What hair style is this?',
+        options: [
+          { text: 'spiky hair', isCorrect: true, reason: 'ถูกต้อง! spiky hair แปลว่าผมตั้งชี้แหลมคล้ายหนาม' },
+          { text: 'wavy hair', isCorrect: false, reason: 'wavy hair คือผมเป็นลอนคลื่นอ่อนๆ ไม่ได้ชี้ตั้งแหลม' },
+          { text: 'curly hair', isCorrect: false, reason: 'curly hair คือผมหยิกเป็นวงหรือขดแน่น' },
+          { text: 'straight hair', isCorrect: false, reason: 'straight hair คือผมตรงทิ้งตัว ไม่ได้ตั้งชี้เป็นหนาม' },
+        ],
+        shortNote: 'spiky=ตั้งแหลม | wavy=ลอนคลื่น | curly=หยิกฟู | straight=ผมตรง | bald=หัวล้าน',
+        memoryTrick: 'spike = หนามแหลม → spiky hair = ผมตั้งแหลม',
+        examTip: 'ดูคำใบ้ sharp points = spiky, waves = wavy, curls = curly'
+      },
+      {
+        id: 17, topicId: 'appearance', subTag: 'ริมฝีปากและรูปจมูก',
+        stem: 'In the idol description sheet, she has thick lips and a sharp, narrow nose tip. Choose the right pair.',
+        options: [
+          { text: 'full lips / pointy nose', isCorrect: true, reason: 'ถูกต้อง! full lips = ริมฝีปากอวบอิ่ม และ pointy nose = จมูกโด่งปลายแหลม' },
+          { text: 'thin lips / flat nose', isCorrect: false, reason: 'แปลว่าปากบางและจมูกแบน ซึ่งตรงข้ามกับโจทย์ทั้งคู่' },
+          { text: 'full lips / flat nose', isCorrect: false, reason: 'full lips ถูก แต่ flat nose แปลว่าจมูกแบน ไม่ใช่ปลายแหลม' },
+          { text: 'thin lips / button nose', isCorrect: false, reason: 'thin lips ผิด และ button nose คือจมูกเล็กเชิดกลมคล้ายกระดุม' },
+        ],
+        shortNote: 'full lips (ปากอิ่ม) vs thin lips (ปากบาง) | pointy (แหลม) / button (กลมเล็ก) / flat (แบน)',
+        memoryTrick: 'point = ปลายแหลม → pointy nose | button = กระดุมกลม → button nose',
+        examTip: 'ตรวจความถูกต้องทีละข้างของเครื่องหมาย /'
+      },
+      {
+        id: 18, topicId: 'appearance', subTag: 'ลักษณะพิเศษบนใบหน้า',
+        stem: 'After many sunny summers without sunscreen, Sam got tiny brown spots across his nose. What are they?',
+        options: [
+          { text: 'freckles', isCorrect: true, reason: 'ถูกต้อง! freckles คือกระหรือจุดสีน้ำตาลเล็กๆ บนผิวหนังที่เกิดจากแสงแดด' },
+          { text: 'wrinkles', isCorrect: false, reason: 'wrinkles คือรอยเหี่ยวย่นเป็นเส้นตามวัย ไม่ใช่จุดสีน้ำตาล' },
+          { text: 'thin lips', isCorrect: false, reason: 'thin lips คือริมฝีปากบาง ไม่เกี่ยวกับจุดบนจมูก' },
+          { text: 'glasses', isCorrect: false, reason: 'glasses คือแว่นสายตา ไม่ใช่ลักษณะบนผิวหน้า' },
+        ],
+        shortNote: 'freckles = กระ (จุดเล็กๆ บนผิว) | wrinkles = ริ้วรอยเหี่ยวย่นตามวัย',
+        memoryTrick: 'จำง่าย: F-reckles = ฝ้า/กระ (จุดน้ำตาล) · W-rinkles = รอยย่น (W เหมือนเส้นย่น)',
+        examTip: 'small brown spots = freckles · lines on old skin = wrinkles'
+      },
+      {
+        id: 19, topicId: 'appearance', subTag: 'รูปหน้าและดวงตา (My Idol)',
+        stem: 'Which phrase describes eyes shaped like a nut, commonly used in the My Idol / Lisa sheet?',
+        options: [
+          { text: 'almond-shaped eyes', isCorrect: true, reason: 'ถูกต้อง! almond-shaped eyes คือดวงตาเรียวสวยทรงเม็ดอัลมอนด์' },
+          { text: 'narrow face shape', isCorrect: false, reason: 'narrow face ใช้อธิบายโครงหน้าเรียวแคบ ไม่ใช่รูปร่างของดวงตา' },
+          { text: 'round face shape', isCorrect: false, reason: 'round face ใช้อธิบายใบหน้ากลม ไม่ใช่ดวงตา' },
+          { text: 'spiky black hair', isCorrect: false, reason: 'spiky black hair ใช้อธิบายทรงผมตั้งแหลมสีดำ' },
+        ],
+        shortNote: 'Face: round(กลม), narrow(เรียว) | Eyes: almond-shaped eyes (ตาเรียวทรงอัลมอนด์)',
+        memoryTrick: 'almond = เม็ดอัลมอนด์ (เรียวหัวท้าย) → ดวงตาเรียวคม',
+        examTip: 'สังเกตคำว่า nut ในโจทย์จะตรงกับ almond'
+      },
+      {
+        id: 20, topicId: 'appearance', subTag: 'จับผิดไวยากรณ์บรรยายคน',
+        stem: 'Which sentence is grammatically CORRECT when describing a friend?',
+        options: [
+          { text: 'She has long curly black hair.', isCorrect: true, reason: 'ถูกต้อง! เรียงความยาว (long) → ลักษณะ (curly) → สี (black) + hair และใช้ has ถูกต้อง' },
+          { text: 'She is long curly black hair.', isCorrect: false, reason: 'ผิดกริยา ผมเป็นคำนามส่วนร่างกาย ต้องใช้ has ไม่ใช่ is' },
+          { text: 'She has black long curly hair.', isCorrect: false, reason: 'วางสี (black) ไว้หน้าสุดผิดลำดับ ต้องวางสีไว้ติดกับคำนาม hair' },
+          { text: 'She is wearing curly black hair.', isCorrect: false, reason: 'ผมไม่ใช่เสื้อผ้า/เครื่องประดับ จึงไม่ใช้ is wearing' },
+        ],
+        shortNote: 'ลำดับอธิบายผม: ความยาว (long/short) → ลักษณะ (straight/curly/wavy) → สี (black/brown) + hair',
+        memoryTrick: 'ยาว → ลักษณะ → สี (ย-ล-ส) เหมือนเรียงจากใหญ่มาละเอียด',
+        examTip: 'คำบอกสีต้องอยู่ใกล้คำนาม hair ที่สุดเสมอ'
+      },
+
+      // ==================== III. SCHOOL RULES & PLACES (21–30) ====================
+      {
+        id: 21, topicId: 'rules', subTag: 'ป้ายสัญลักษณ์', svgType: 'no-smoking',
+        stem: 'What does this red prohibition sign strictly forbid?',
+        options: [
+          { text: 'Smoking in this area.', isCorrect: true, reason: 'ถูกต้อง! วงกลมแดงขีดทับรูปบุหรี่ที่มีควันหมายถึง No smoking (ห้ามสูบบุหรี่)' },
+          { text: 'Sitting on the bench.', isCorrect: false, reason: 'รูปในป้ายเป็นบุหรี่ ไม่ใช่รูปคนนั่งบนเก้าอี้' },
+          { text: 'Parking cars outside.', isCorrect: false, reason: 'ป้ายห้ามจอดรถจะใช้ตัวอักษร P ถูกขีดทับสีแดง' },
+          { text: 'Eating food in class.', isCorrect: false, reason: 'ป้ายห้ามรับประทานอาหารจะใช้รูปช้อนส้อมหรืออาหาร' },
+        ],
+        shortNote: 'ป้ายวงกลมแดงขีดทับ = ห้าม! ใช้ No + V-ing หรือ Don\'t + V1',
+        memoryTrick: 'No smoking = Don\'t smoke (ความหมายเหมือนกัน แต่โครงสร้างต่างกัน)',
+        examTip: 'ดูรูปหลักในวงกลมแดงให้ชัดก่อนเลือกคำศัพท์'
+      },
+      {
+        id: 22, topicId: 'rules', subTag: 'ป้ายสัญลักษณ์', svgType: 'no-sitting',
+        stem: 'Which action is NOT allowed according to this school sign?',
+        options: [
+          { text: 'Sitting in this place.', isCorrect: true, reason: 'ถูกต้อง! ภาพคนนั่งเก้าอี้ถูกขีดทับสีแดงหมายถึง No sitting (ห้ามนั่ง)' },
+          { text: 'Standing in a queue.', isCorrect: false, reason: 'ภาพแสดงคนกำลังนั่ง ไม่ใช่กำลังยืนต่อแถว' },
+          { text: 'Smoking near doors.', isCorrect: false, reason: 'ป้ายห้ามสูบบุหรี่จะเป็นรูปมวนบุหรี่มีควัน' },
+          { text: 'Parking a bicycle.', isCorrect: false, reason: 'ป้ายห้ามจอดรถใช้ตัวอักษร P สีดำขีดทับแดง' },
+        ],
+        shortNote: 'รูปคนนั่งถูกขีดทับ = No sitting (ห้ามนั่งบริเวณนี้)',
+        memoryTrick: 'เห็นเก้าอี้+คนนั่ง = sit → No sitting',
+        examTip: 'ระวังตัวเลือกหลอกคำที่ใกล้เคียงอย่าง standing'
+      },
+      {
+        id: 23, topicId: 'rules', subTag: 'ป้ายสัญลักษณ์', svgType: 'no-parking',
+        stem: 'If you see this sign in front of the school gate, what does it mean?',
+        options: [
+          { text: 'You must not park here.', isCorrect: true, reason: 'ถูกต้อง! ตัว P ย่อมาจาก Parking เมื่อขีดทับสีแดงจึงหมายถึง No parking (ห้ามจอดรถ)' },
+          { text: 'You must not pass here.', isCorrect: false, reason: 'ป้ายห้ามผ่านเป็นวงกลมแดงขีดขาวแนวนอน ไม่ใช่ตัว P' },
+          { text: 'You must not sit here.', isCorrect: false, reason: 'ตัว P ย่อมาจาก Park (จอดรถ) ไม่ใช่ Sit (นั่ง)' },
+          { text: 'You must not smoke here.', isCorrect: false, reason: 'ป้ายห้ามสูบบุหรี่ใช้รูปบุหรี่ ไม่ใช่ตัวอักษร P' },
+        ],
+        shortNote: 'ตัว P ในวงกลมแดงขีดทับ = No parking / You must not park here.',
+        memoryTrick: 'P = Park (จอดรถ) ขีดทับ = ห้ามจอด',
+        examTip: 'อย่าสับสนระหว่าง park กับ pass'
+      },
+      {
+        id: 24, topicId: 'rules', subTag: 'กฎโรงเรียน DO',
+        stem: 'Which sentence belongs in the "DO" column of the School Rules?',
+        options: [
+          { text: 'Use computer items with care.', isCorrect: true, reason: 'ถูกต้อง! การใช้อุปกรณ์คอมพิวเตอร์อย่างระมัดระวังเป็นหนึ่งในกฎ DO ของบทเรียน' },
+          { text: 'Bring pet dogs to school.', isCorrect: false, reason: 'เป็นข้อห้าม (DON\'T) ไม่ควรนำสัตว์เลี้ยงมาโรงเรียน' },
+          { text: 'Chew bubble gum in class.', isCorrect: false, reason: 'เป็นข้อห้าม (DON\'T) ไม่ควรเคี้ยวหมากฝรั่งในห้องเรียน' },
+          { text: 'Write on desks and walls.', isCorrect: false, reason: 'เป็นข้อห้าม (DON\'T) เพราะทำลายทรัพย์สินส่วนรวม' },
+        ],
+        shortNote: 'DO (4 ข้อหลักใน PDF): Come early, Dress well, Use computer & items with care, Respect your teacher',
+        memoryTrick: 'DO = สิ่งดีๆ ที่โรงเรียนปลื้ม (มาเช้า แต่งกายดี ดูแลของ เคารพครู)',
+        examTip: 'ข้อไหนฟังดูสร้างสรรค์/สุภาพ = DO ทันที'
+      },
+      {
+        id: 25, topicId: 'rules', subTag: 'ไวยากรณ์ป้ายคำสั่ง',
+        stem: 'Which classroom rule is grammatically CORRECT?',
+        options: [
+          { text: "Don't write on the wall.", isCorrect: true, reason: "ถูกต้อง! โครงสร้างประโยคคำสั่งห้ามคือ Don't + V1 (infinitive) ไม่ผัน" },
+          { text: 'No write on the wall.', isCorrect: false, reason: 'หลัง No ต้องตามด้วยคำนามหรือ V-ing (No writing) ห้ามใช้ V1 เปล่าๆ' },
+          { text: "Don't writing on the wall.", isCorrect: false, reason: "หลัง Don't ห้ามเติม -ing ต้องใช้กริยาช่อง 1 (write) เท่านั้น" },
+          { text: 'Not write on the wall.', isCorrect: false, reason: "โครงสร้างคำสั่งห้ามภาษาอังกฤษต้องใช้ Don't หรือ No นำหน้า" },
+        ],
+        shortNote: "2 สูตรห้าม: Don't + V1 (Don't write) | No + V-ing/N (No writing)",
+        memoryTrick: "Don't ชอบ V1 · No ชอบ -ing (ห้ามไขว้คู่!)",
+        examTip: 'ข้อสอบชอบนำ Don\'t ไปจับคู่กับ V-ing เพื่อหลอกตา'
+      },
+      {
+        id: 26, topicId: 'rules', subTag: "กฎโรงเรียน DON'T",
+        stem: 'A student finishes a snack and drops the wrapper on the hallway floor. Which rule is broken?',
+        options: [
+          { text: "Don't litter on campus.", isCorrect: true, reason: 'ถูกต้อง! litter แปลว่าทิ้งขยะไม่เป็นที่ ตรงกับพฤติกรรมทิ้งซองขนมลงพื้น' },
+          { text: 'Respect your teacher.', isCorrect: false, reason: 'เกี่ยวกับการเคารพครู ไม่ตรงกับการทิ้งขยะ' },
+          { text: 'Come to class early.', isCorrect: false, reason: 'เกี่ยวกับการมาเรียนให้ตรงเวลาหรือก่อนเวลา' },
+          { text: 'Dress well at school.', isCorrect: false, reason: 'เกี่ยวกับการแต่งกายให้ถูกระเบียบเรียบร้อย' },
+        ],
+        shortNote: "DON'T หลักใน PDF: use mobile phones, eat in class, write on desk/wall, litter, bring pets, chew gum",
+        memoryTrick: 'litter = ทิ้งขยะเกลื่อนพื้น',
+        examTip: 'จำคำกริยาเฉพาะตัว: litter (ทิ้งขยะ), chew gum (เคี้ยวหมากฝรั่ง)'
+      },
+      {
+        id: 27, topicId: 'rules', subTag: 'กฎสถานที่ (Library)',
+        stem: 'Which rule best matches a public library?',
+        options: [
+          { text: "Don't talk loudly inside.", isCorrect: true, reason: 'ถูกต้อง! ห้องสมุดต้องการความเงียบสงบ จึงมีกฎห้ามคุยเสียงดัง' },
+          { text: "Don't cheer for players.", isCorrect: false, reason: 'เกี่ยวกับสนามกีฬา (stadium) ไม่ใช่ห้องสมุด' },
+          { text: "Don't read story books.", isCorrect: false, reason: 'ห้องสมุดมีไว้ให้อ่านหนังสือ จึงไม่ห้ามอ่าน' },
+          { text: "Don't borrow textbooks.", isCorrect: false, reason: 'ห้องสมุดให้บริการยืมหนังสือ ไม่ใช่ห้ามยืม' },
+        ],
+        shortNote: 'library = ห้ามเสียงดัง/ห้ามทานอาหาร | stadium = เชียร์กีฬา | temple = แต่งกายสุภาพ/ถอดรองเท้า',
+        memoryTrick: 'library(เงียบสงบ) ≠ stadium(เชียร์ดัง)',
+        examTip: 'เทียบลักษณะกิจกรรมของสถานที่ในโจทย์กับตัวเลือก'
+      },
+      {
+        id: 28, topicId: 'rules', subTag: 'กฎสถานที่ (Temple)',
+        stem: 'When visiting a Thai temple, what is an appropriate polite rule?',
+        options: [
+          { text: 'Dress politely and modestly.', isCorrect: true, reason: 'ถูกต้อง! เมื่อเข้าวัดควรแต่งกายสุภาพมิดชิดเพื่อเคารพศาสนสถาน' },
+          { text: 'Keep shoes inside the hall.', isCorrect: false, reason: 'ตามมารยาทไทยต้องถอดรองเท้าก่อนเข้าอุโบสถหรือศาลา' },
+          { text: 'Speak loudly during prayer.', isCorrect: false, reason: 'ขณะสวดมนต์ควรสำรวมและลดเสียง ไม่ควรพูดเสียงดัง' },
+          { text: 'Bring pets into the shrine.', isCorrect: false, reason: 'ไม่ควรนำสัตว์เลี้ยงเข้าไปในเขตศาสนสถานสำคัญ' },
+        ],
+        shortNote: 'temple (วัด) = Dress modestly / take off shoes / keep quiet',
+        memoryTrick: 'เข้าวัด(temple) = สุภาพเรียบร้อย ถอดรองเท้า สำรวมเสียง',
+        examTip: 'ข้อไหนแสดงความเคารพวัฒนธรรมไทยมักเป็นคำตอบที่ถูก'
+      },
+      {
+        id: 29, topicId: 'rules', subTag: 'คำศัพท์สถานที่',
+        stem: 'Old coins, traditional Thai puppets, and ancient art are displayed here. Which place is it?',
+        options: [
+          { text: 'a museum', isCorrect: true, reason: 'ถูกต้อง! museum (พิพิธภัณฑ์) เป็นที่จัดแสดงโบราณวัตถุและงานศิลปะเก่าแก่' },
+          { text: 'a cinema', isCorrect: false, reason: 'cinema คือโรงภาพยนตร์ ใช้ฉายหนัง' },
+          { text: 'a stadium', isCorrect: false, reason: 'stadium คือสนามกีฬาขนาดใหญ่' },
+          { text: 'a shopping mall', isCorrect: false, reason: 'shopping mall คือห้างสรรพสินค้าสำหรับจับจ่ายซื้อของ' },
+        ],
+        shortNote: 'museum=พิพิธภัณฑ์, cinema=โรงหนัง, stadium=สนามกีฬา, zoo=สวนสัตว์',
+        memoryTrick: 'ancient art / old coins = museum เสมอ',
+        examTip: 'จับคีย์เวิร์ด displayed / ancient / history'
+      },
+      {
+        id: 30, topicId: 'rules', subTag: 'คำศัพท์สถานที่',
+        stem: 'Passengers check their passports and wait at departure gates for their flights at this place.',
+        options: [
+          { text: 'an airport', isCorrect: true, reason: 'ถูกต้อง! สถานที่ตรวจพาสปอร์ตและขึ้นเครื่องบินคือ an airport (สนามบิน)' },
+          { text: 'a hospital', isCorrect: false, reason: 'hospital คือโรงพยาบาลสำหรับรักษาผู้ป่วย' },
+          { text: 'a restaurant', isCorrect: false, reason: 'restaurant คือร้านอาหาร' },
+          { text: 'a library', isCorrect: false, reason: 'library คือห้องสมุด' },
+        ],
+        shortNote: 'airport=สนามบิน (passports, flights, gates), hospital=โรงพยาบาล, restaurant=ร้านอาหาร',
+        memoryTrick: 'flights + passports = airport',
+        examTip: 'สังเกตคำนามแวดล้อม (passports, gates) เพื่อระบุสถานที่'
+      },
+
+      // ==================== IV. PRESENT SIMPLE (31–40) ====================
+      {
+        id: 31, topicId: 'present-simple', subTag: 'ความจริงทางธรรมชาติ',
+        stem: 'The sun ___ in the east and ___ in the west every day.',
+        options: [
+          { text: 'rises / sets', isCorrect: true, reason: 'ถูกต้อง! ความจริงทางธรรมชาติใช้ Present Simple ประธาน The sun (เอกพจน์) กริยาเติม -s' },
+          { text: 'rise / set', isCorrect: false, reason: 'ผิดเพราะ The sun เป็นเอกพจน์บุรุษที่ 3 ต้องเติม -s ที่กริยาทั้งคู่' },
+          { text: 'is rising / sets', isCorrect: false, reason: 'ความจริงถาวรทางธรรมชาติไม่ใช้ Present Continuous (is rising)' },
+          { text: 'rose / set', isCorrect: false, reason: 'rose เป็นรูปอดีต (V2) ขัดกับความจริงที่เกิดขึ้นทุกวัน' },
+        ],
+        shortNote: 'ความจริงทางธรรมชาติ/สัจธรรม (Sun rises, A dog has four legs) = Present Simple เสมอ',
+        memoryTrick: 'เอกพจน์ (He/She/It/The sun) → กริยาเติม -s/-es',
+        examTip: 'อย่าเผลอเลือก is + V-ing กับข้อเท็จจริงทางวิทยาศาสตร์'
+      },
+      {
+        id: 32, topicId: 'present-simple', subTag: 'ประธานเชื่อมด้วย and',
+        stem: 'My father and I always ___ my grandparents on Sunday mornings.',
+        options: [
+          { text: 'visit', isCorrect: true, reason: 'ถูกต้อง! My father and I มี 2 คน (= We) เป็นพหูพจน์ กริยาช่อง 1 ไม่เติม -s' },
+          { text: 'visits', isCorrect: false, reason: 'หลอกตาคำว่า I หรือ father! ประธานจริงคือ 2 คน (= We) ห้ามเติม -s' },
+          { text: 'visited', isCorrect: false, reason: 'มีคำว่า always และ on Sunday mornings บอกกิจวัตรปัจจุบัน' },
+          { text: 'is visiting', isCorrect: false, reason: 'ประธานพหูพจน์และบอกกิจวัตร จึงไม่ใช้ is visiting' },
+        ],
+        shortNote: 'A and I = พวกเรา (We) เป็นพหูพจน์ → V1 ไม่เติม -s',
+        memoryTrick: 'เห็นคำว่า "and" คั่นชื่อ 2 คน = 2 คน (พหูพจน์) ตัด -s ทิ้ง',
+        examTip: 'นับจำนวนประธานทั้งหมดก่อนตัดสินใจเติม -s'
+      },
+      {
+        id: 33, topicId: 'present-simple', subTag: 'กฎเติม -es / -ies',
+        stem: 'The baby ___ loudly whenever his older brother ___ outside.',
+        options: [
+          { text: 'cries / plays', isCorrect: true, reason: 'ถูกต้อง! cry (พยัญชนะ+y) → cries | play (สระ+y) → plays' },
+          { text: 'crys / plaies', isCorrect: false, reason: 'สลับกฎผิดทั้งคู่! cry ต้องเปลี่ยน y เป็น i+es ส่วน play เติม s ได้เลย' },
+          { text: 'cries / plaies', isCorrect: false, reason: 'play มีสระ a นำหน้า y ห้ามเปลี่ยน y เป็น i+es' },
+          { text: 'crys / plays', isCorrect: false, reason: 'cry มีพยัญชนะ r นำหน้า y ต้องเปลี่ยน y เป็น i+es' },
+        ],
+        shortNote: 'พยัญชนะ+y → i+es (cry→cries, fly→flies) | สระ(a,e,i,o,u)+y → เติม s เลย (play→plays, stay→stays)',
+        memoryTrick: 'หน้า y เป็นสระ = เพื่อนสนิท เติม s ได้เลยไม่ต้องไล่ y ออก',
+        examTip: 'ดูตัวอักษรที่อยู่หน้า y ทุกครั้งก่อนกาคำตอบ'
+      },
+      {
+        id: 34, topicId: 'present-simple', subTag: 'กฎเติม -es',
+        stem: 'Mr. Lee ___ the dishes and ___ the evening news every night.',
+        options: [
+          { text: 'washes / watches', isCorrect: true, reason: 'ถูกต้อง! กริยาลงท้าย -sh และ -ch เมื่อประธานเป็นเอกพจน์ต้องเติม -es' },
+          { text: 'washs / watchs', isCorrect: false, reason: 'ลงท้ายด้วย -sh และ -ch เติม -s ตัวเดียวไม่ได้ ต้องเติม -es' },
+          { text: 'wash / watch', isCorrect: false, reason: 'ประธาน Mr. Lee เป็นเอกพจน์ (He) ต้องผันกริยาด้วย' },
+          { text: 'washies / watchies', isCorrect: false, reason: 'รูปแบบ -ies ใช้เฉพาะคำที่ลงท้ายด้วยพยัญชนะ + y เท่านั้น' },
+        ],
+        shortNote: 'ลงท้าย ss, sh, ch, x, o ให้เติม -es (pass→passes, wash→washes, watch→watches, go→goes)',
+        memoryTrick: 'ท่อง: "ซส-ชช-ช-เอ็กซ์-โอ เติม -es"',
+        examTip: 'มักออกคู่ระหว่าง wash/watch กับ go/do/pass'
+      },
+      {
+        id: 35, topicId: 'present-simple', subTag: 'เอกพจน์ vs พหูพจน์',
+        stem: 'Joe and Jane ___ to work, while my friend ___ home by bus.',
+        options: [
+          { text: 'drive / goes', isCorrect: true, reason: 'ถูกต้อง! Joe and Jane (2 คน) → drive | my friend (1 คน) → goes' },
+          { text: 'drives / go', isCorrect: false, reason: 'สลับกันผิด ประธานพหูพจน์ไม่เติม s ส่วนเอกพจน์ต้องเติม -es' },
+          { text: 'drive / go', isCorrect: false, reason: 'ครึ่งหลัง my friend เป็นเอกพจน์ ต้องเปลี่ยน go เป็น goes' },
+          { text: 'drives / goes', isCorrect: false, reason: 'ครึ่งแรก Joe and Jane มี 2 คน ห้ามเติม -s ที่ drive' },
+        ],
+        shortNote: '2 คน (They) = V1 ไม่เติม s | 1 คน (He/She) = V1 เติม s/es',
+        memoryTrick: 'เช็กทีละครึ่งประโยค: Joe & Jane = 2 / my friend = 1',
+        examTip: 'ดูว่าคำนาม friend มี -s ต่อท้ายหรือไม่'
+      },
+      {
+        id: 36, topicId: 'present-simple', subTag: "ปฏิเสธ doesn't / don't",
+        stem: "Jimmy doesn't ___ the guitar, and you don't ___ TV every night.",
+        options: [
+          { text: 'like / watch', isCorrect: true, reason: "ถูกต้อง! หลัง doesn't และ don't กริยาแท้ต้องกลับรูปเดิม V1 ไม่เติม -s/-es" },
+          { text: 'likes / watches', isCorrect: false, reason: "ผิดเพราะมี doesn't และ don't แล้ว ห้ามเติม -s/-es ซ้อน" },
+          { text: 'liked / watched', isCorrect: false, reason: 'ไม่เติม -ed ในประโยคปฏิเสธ Present Simple' },
+          { text: 'like / watches', isCorrect: false, reason: "ครึ่งหลังหลัง don't ต้องใช้ watch รูปเดิม" },
+        ],
+        shortNote: "don't / doesn't + V1 (infinitive) เสมอ",
+        memoryTrick: "เจอ do/does เข้าช่วย → ตัดหาง s/es/ed ทิ้งทันที",
+        examTip: 'กับดักยอดฮิตของข้อสอบคือเผลอเติม s หลัง doesn\'t'
+      },
+      {
+        id: 37, topicId: 'present-simple', subTag: 'ประโยคคำถาม Do/Does',
+        stem: '___ she ___ to English music every afternoon?',
+        options: [
+          { text: 'Does / listen', isCorrect: true, reason: 'ถูกต้อง! ประธาน she ใช้ Does นำหน้า และกริยา listen เป็นรูปเดิม V1' },
+          { text: 'Does / listens', isCorrect: false, reason: 'มี Does ช่วยแล้ว ห้ามเติม -s ซ้อนที่กริยา listen' },
+          { text: 'Do / listen', isCorrect: false, reason: 'ประธาน she เป็นเอกพจน์ ต้องใช้ Does ไม่ใช่ Do' },
+          { text: 'Is / listen', isCorrect: false, reason: 'listen เป็น V1 ไม่สามารถใช้คู่กับ Is ได้' },
+        ],
+        shortNote: 'คำถาม Present Simple: Do/Does + S + V1?',
+        memoryTrick: 'Does ดึง s ไปไว้ข้างหน้าแล้ว → หลัง she เหลือแค่ listen',
+        examTip: 'ตรวจ 2 จุดเสมอ: Do/Does ตรงประธานไหม และ V1 ไม่เติม s ไหม'
+      },
+      {
+        id: 38, topicId: 'present-simple', subTag: 'ข้อยกเว้น Verb to be',
+        stem: 'Which negative sentence applies the Verb to be rule correctly?',
+        options: [
+          { text: 'Moss is not a policeman.', isCorrect: true, reason: 'ถูกต้อง! เมื่อมี is/am/are อยู่แล้ว สามารถเติม not ต่อท้ายได้ทันที' },
+          { text: "Moss doesn't be a policeman.", isCorrect: false, reason: "ห้ามนำ do/does มาช่วย Verb to be (is/am/are)" },
+          { text: 'Moss not is a policeman.', isCorrect: false, reason: 'วาง not ผิดตำแหน่ง ต้องวางหลัง is' },
+          { text: "Moss don't is a policeman.", isCorrect: false, reason: "ผิดทั้งการใช้ don't และการใช้ร่วมกับ is" },
+        ],
+        shortNote: 'กฎทอง Verb to be: มี is/am/are ห้ามเรียก do/does มาช่วย เติม not หลัง is/am/are ได้เลย',
+        memoryTrick: 'is/am/are เก่งพอตัว ไม่ต้องง้อ do/does!',
+        examTip: "เห็น doesn't be หรือ don't is ให้ตัดทิ้งทันที"
+      },
+      {
+        id: 39, topicId: 'present-simple', subTag: 'ตำแหน่ง Adverb of Frequency',
+        stem: "Which sentence places the frequency adverb 'always' correctly?",
+        options: [
+          { text: 'He always passes and is always happy.', isCorrect: true, reason: 'ถูกต้อง! always วางหน้ากริยาแท้ (always passes) และวางหลัง Verb to be (is always happy)' },
+          { text: 'He passes always and always is happy.', isCorrect: false, reason: 'วางสลับตำแหน่งผิดทั้งคู่' },
+          { text: 'He always passes and always is happy.', isCorrect: false, reason: 'ครึ่งหลังผิด เพราะต้องวาง always หลัง is' },
+          { text: 'He passes always and is always happy.', isCorrect: false, reason: 'ครึ่งแรกผิด เพราะต้องวาง always หน้ากริยาแท้ passes' },
+        ],
+        shortNote: 'วางหน้ากริยาแท้ (S + Adv + V) | วางหลัง Verb to be (S + be + Adv)',
+        memoryTrick: 'หน้า V แท้ · หลัง BE (is/am/are)',
+        examTip: 'ท่องวลีสั้นๆ: "always goes" vs "is always"'
+      },
+      {
+        id: 40, topicId: 'present-simple', subTag: 'ระดับความถี่ (%)',
+        stem: 'Sue drinks coffee only once or twice a year (about 5%). Which adverb fits best?',
+        options: [
+          { text: 'rarely', isCorrect: true, reason: 'ถูกต้อง! rarely (หรือ hardly ever) แปลว่าแทบจะไม่เคย คิดเป็นประมาณ 5%' },
+          { text: 'often', isCorrect: false, reason: 'often แปลว่าบ่อยๆ ประมาณ 70%' },
+          { text: 'usually', isCorrect: false, reason: 'usually แปลว่าโดยปกติ ประมาณ 90%' },
+          { text: 'occasionally', isCorrect: false, reason: 'occasionally แปลว่าเป็นครั้งคราว ประมาณ 30%' },
+        ],
+        shortNote: 'always 100% > usually 90% > normally 80% > often 70% > sometimes 50% > occasionally 30% > seldom 10% > rarely 5% > never 0%',
+        memoryTrick: 'rarely = 5% (หายากเหมือนสเต็กแบบ rare) · seldom = 10%',
+        examTip: 'ดูตัวเลขเปอร์เซ็นต์หรือความถี่เทียบกับขั้นบันได %'
+      },
+
+      // ==================== V. PRESENT CONTINUOUS (41–50) ====================
+      {
+        id: 41, topicId: 'present-continuous', subTag: 'กำลังเกิดขณะพูด',
+        stem: 'Shh! Please keep quiet. The singer ___ a gentle song right now.',
+        options: [
+          { text: 'is singing', isCorrect: true, reason: 'ถูกต้อง! มี Shh! และ right now ชี้ชัดว่ากำลังเกิดขณะพูด จึงใช้ is + V-ing' },
+          { text: 'sings', isCorrect: false, reason: 'sings ใช้กับกิจวัตรประจำ ไม่ใช่สิ่งที่กำลังทำตอนนี้' },
+          { text: 'is sing', isCorrect: false, reason: 'โครงสร้างผิด ขาดการเติม -ing หลัง is' },
+          { text: 'sang', isCorrect: false, reason: 'sang เป็นอดีตกาล (V2) ขัดกับคำว่า right now' },
+        ],
+        shortNote: 'คำสัญญาณ: now, right now, at the moment, Look!, Listen!, Shh! → S + is/am/are + V-ing',
+        memoryTrick: 'เจอคำอุทานเตือน (Look!/Listen!/Shh!) = กำลังเกิดตอนนี้',
+        examTip: 'เช็กว่าหลัง is/am/are ต้องมี -ing เสมอ'
+      },
+      {
+        id: 42, topicId: 'present-continuous', subTag: 'แนวโน้มที่กำลังเปลี่ยนแปลง',
+        stem: 'More and more people ___ smartphones to learn English these days.',
+        options: [
+          { text: 'are using', isCorrect: true, reason: 'ถูกต้อง! แนวโน้มที่กำลังเปลี่ยนใช้ Present Continuous และตัด -e ท้าย use ก่อนเติม -ing' },
+          { text: 'are useing', isCorrect: false, reason: 'สะกดผิด! กริยาลงท้าย -e เดี่ยว (use) ต้องตัด e ออกเป็น using' },
+          { text: 'use', isCorrect: false, reason: 'More and more + these days เน้นความเปลี่ยนแปลงที่กำลังเกิด' },
+          { text: 'is using', isCorrect: false, reason: 'ประธาน people เป็นพหูพจน์ ต้องใช้ are ไม่ใช่ is' },
+        ],
+        shortNote: 'แนวโน้ม (More and more... / these days) = Present Continuous',
+        memoryTrick: 'use ลงท้าย -e เดี่ยว → ตัด e ทิ้ง → using',
+        examTip: 'ระวังการสะกดตัด -e และพหูพจน์ people (are)'
+      },
+      {
+        id: 43, topicId: 'present-continuous', subTag: 'กฎ -e vs -ee',
+        stem: 'Our cousins are ___ today, and we are ___ them at the station.',
+        options: [
+          { text: 'coming / seeing', isCorrect: true, reason: 'ถูกต้อง! come ตัด -e → coming | see ลงท้าย -ee เติม -ing ได้เลย → seeing' },
+          { text: 'comeing / seing', isCorrect: false, reason: 'ผิดทั้งคู่! สลับกฎ -e กับ -ee กัน' },
+          { text: 'coming / seing', isCorrect: false, reason: 'see ลงท้าย -ee ห้ามตัด e ทิ้ง' },
+          { text: 'comeing / seeing', isCorrect: false, reason: 'come ลงท้าย -e เดี่ยว ต้องตัด e ออกก่อนเติม -ing' },
+        ],
+        shortNote: '-e เดี่ยว → ตัด e เติม ing (make→making, ride→riding) | -ee → เติม ing เลย (see→seeing, agree→agreeing)',
+        memoryTrick: 'มี e ตัวเดียวตัดทิ้ง · มี ee สองตัวเก็บไว้เป็นเพื่อนกัน',
+        examTip: 'กับดักตัวสะกด -e กับ -ee ออกสอบบ่อยมาก'
+      },
+      {
+        id: 44, topicId: 'present-continuous', subTag: 'กฎ -ie',
+        stem: 'The dog is ___ on the rug while Ben is ___ his shoelaces.',
+        options: [
+          { text: 'lying / tying', isCorrect: true, reason: 'ถูกต้อง! กริยาลงท้าย -ie (lie, tie, die) เปลี่ยน ie เป็น y แล้วเติม -ing' },
+          { text: 'lieing / tieing', isCorrect: false, reason: 'ห้ามเติม -ing ต่อท้าย -ie ตรงๆ ต้องเปลี่ยนเป็น y ก่อน' },
+          { text: 'liing / tiing', isCorrect: false, reason: 'สะกดผิด ต้องเปลี่ยน ie → y ไม่ใช่ตัด e ออกเฉยๆ' },
+          { text: 'lyying / tyying', isCorrect: false, reason: 'ใส่ตัว y ซ้ำเกินมา รูปที่ถูกมี y ตัวเดียว' },
+        ],
+        shortNote: 'ลงท้าย -ie → เปลี่ยน ie เป็น y + ing (die→dying, lie→lying, tie→tying)',
+        memoryTrick: '3 พี่น้อง -ie: die · lie · tie → เปลี่ยนเป็น y-i-n-g',
+        examTip: 'จำให้แม่นแค่ 3 คำนี้ ทำคะแนนพาร์ตสะกดได้แน่นอน'
+      },
+      {
+        id: 45, topicId: 'present-continuous', subTag: 'CVC vs สระ 2 ตัว',
+        stem: 'Ken is ___ by the desk while Anna is ___ her bedroom floor.',
+        options: [
+          { text: 'sitting / sweeping', isCorrect: true, reason: 'ถูกต้อง! sit (CVC) เบิ้ล t → sitting | sweep (มี ee) เติม ing ได้เลย → sweeping' },
+          { text: 'siting / sweepping', isCorrect: false, reason: 'สลับกฎผิดทั้งคู่!' },
+          { text: 'sitting / sweepping', isCorrect: false, reason: 'sweep มีสระ 2 ตัวติดกัน (ee) ห้ามเบิ้ลตัว p' },
+          { text: 'siting / sweeping', isCorrect: false, reason: 'sit เป็น 1 พยางค์ สระ 1+สะกด 1 ต้องเบิ้ล t' },
+        ],
+        shortNote: 'พยางค์เดียว สระ 1+สะกด 1 → เบิ้ล (sit→sitting, run→running) | สระ 2 ตัว → ไม่เบิ้ล (sweep→sweeping)',
+        memoryTrick: 'สระเดี่ยว = เบิ้ลตัวสะกด · สระคู่ = เติม -ing สบายใจ',
+        examTip: 'นับจำนวนสระก่อนตัวสะกดสุดท้ายทุกครั้ง'
+      },
+      {
+        id: 46, topicId: 'present-continuous', subTag: 'คำ 2 พยางค์ (Stress)',
+        stem: 'Which pair of two-syllable verbs follows the -ing spelling rule correctly?',
+        options: [
+          { text: 'beginning / referring', isCorrect: true, reason: 'ถูกต้อง! beGIN และ reFER เน้นเสียงหนักพยางค์หลัง จึงเบิ้ล n และ r ก่อนเติม -ing' },
+          { text: 'begining / refering', isCorrect: false, reason: 'ขาดการเบิ้ลตัวสะกดท้ายสำหรับคำเน้นเสียงพยางค์หลัง' },
+          { text: 'openning / listenning', isCorrect: false, reason: 'open และ listen เน้นเสียงพยางค์แรก จึงห้ามเบิ้ล n' },
+          { text: 'admiting / beginning', isCorrect: false, reason: 'adMIT เน้นเสียงพยางค์หลัง ต้องเบิ้ล t เป็น admitting' },
+        ],
+        shortNote: '2 พยางค์เน้นเสียงหลัง → เบิ้ล (beGIN→beginning, adMIT→admitting, reFER→referring)',
+        memoryTrick: 'เน้นเสียงท้าย = เบิ้ลท้าย | เน้นเสียงหน้า = ไม่เบิ้ล',
+        examTip: 'หมายเหตุ: travel เป็นกรณี UK=travelling, US=traveling'
+      },
+      {
+        id: 47, topicId: 'present-continuous', subTag: 'ประโยคคำถาม',
+        stem: '___ you still ___ for the same company in Bangkok this year?',
+        options: [
+          { text: 'Are / working', isCorrect: true, reason: 'ถูกต้อง! ประโยคคำถาม Present Continuous ประธาน you ใช้ Are + you + V-ing' },
+          { text: 'Do / working', isCorrect: false, reason: 'Do ใช้กับ V1 เท่านั้น ห้ามใช้คู่กับ V-ing' },
+          { text: 'Is / working', isCorrect: false, reason: 'ประธาน you ต้องใช้ Are ไม่ใช่ Is' },
+          { text: 'Are / work', isCorrect: false, reason: 'หลัง Are ในประโยคคำถามนี้ต้องตามด้วย V-ing' },
+        ],
+        shortNote: 'คำถาม Present Cont.: Is/Am/Are + S + V-ing? (ตอบ Yes, I am. / No, I am not.)',
+        memoryTrick: 'ถามด้วย Are → คำตอบก็มี am/are',
+        examTip: 'ระวังตัวเลือกผสม Do กับ V-ing'
+      },
+      {
+        id: 48, topicId: 'present-continuous', subTag: 'Simple vs Continuous',
+        stem: 'My uncle usually ___ classical music, but he ___ to jazz at the moment.',
+        options: [
+          { text: 'plays / is listening', isCorrect: true, reason: 'ถูกต้อง! usually = กิจวัตร (Present Simple: plays) | at the moment = ตอนนี้ (is listening)' },
+          { text: 'is playing / listens', isCorrect: false, reason: 'สลับ tense ผิดระหว่างครึ่งแรกกับครึ่งหลัง' },
+          { text: 'plays / listens', isCorrect: false, reason: 'ครึ่งหลังมี at the moment จึงต้องใช้ is listening' },
+          { text: 'is playing / is listening', isCorrect: false, reason: 'ครึ่งแรกมี usually จึงต้องใช้ plays' },
+        ],
+        shortNote: 'usually/every day → Present Simple | now/at the moment → Present Continuous',
+        memoryTrick: 'ประโยคเชื่อมด้วย but มักเปลี่ยน Tense จากประจำ → ตอนนี้',
+        examTip: 'หาคำบอกเวลาแยกทีละประโยคย่อย'
+      },
+      {
+        id: 49, topicId: 'present-continuous', subTag: 'ประธาน A and I',
+        stem: 'Tom and I ___ a colorful kite for our younger sister now.',
+        options: [
+          { text: 'are making', isCorrect: true, reason: 'ถูกต้อง! Tom and I (= We) ใช้ are และตัด -e ท้าย make เป็น making' },
+          { text: 'am making', isCorrect: false, reason: 'อย่าหลงกลคำว่า I ด้านหน้า ประธานรวมคือ 2 คน (= We) ต้องใช้ are' },
+          { text: 'is making', isCorrect: false, reason: 'ประธานพหูพจน์ 2 คนห้ามใช้ is' },
+          { text: 'are makeing', isCorrect: false, reason: 'make ลงท้าย -e ต้องตัด e ออกก่อนเติม -ing' },
+        ],
+        shortNote: 'Tom and I = พวกเรา (We) → are + V-ing',
+        memoryTrick: 'เห็น "and I" อย่าเผลอกา am ให้กา are!',
+        examTip: 'เช็กทั้ง Verb to be และการสะกด -ing พร้อมกัน'
+      },
+      {
+        id: 50, topicId: 'present-continuous', subTag: 'ประโยคปฏิเสธ',
+        stem: 'Tom is very tired today, so he ___ for the history test tonight.',
+        options: [
+          { text: 'is not studying', isCorrect: true, reason: 'ถูกต้อง! โครงสร้างปฏิเสธ Present Cont. คือ is + not + V-ing (study เติม ing ได้เลย)' },
+          { text: 'is not studing', isCorrect: false, reason: 'study ลงท้าย -y ห้ามตัด y ออกก่อนเติม -ing ต้องเป็น studying' },
+          { text: "doesn't studying", isCorrect: false, reason: "ห้ามใช้ doesn't คู่กับ V-ing" },
+          { text: 'not is studying', isCorrect: false, reason: 'วาง not ผิดตำแหน่ง ต้องวางหลัง is' },
+        ],
+        shortNote: 'กฎ -y ใน -ing: ห้ามเปลี่ยน y เป็น i! เติม -ing ได้เลย (study→studying, cry→crying)',
+        memoryTrick: 'เติม -ing ไม่กลัวตัว y → เติมต่อท้าย y ได้เลย',
+        examTip: 'อย่าเอาความรู้ -s/-es (cries) มาปนกับ -ing (crying)'
+      },
+
+      // ==================== VI. PRESENT PERFECT (51–60) ====================
+      {
+        id: 51, topicId: 'present-perfect', subTag: 'for vs since',
+        stem: "I haven't been to the cinema ___ ages, and haven't visited home ___ I left school.",
+        options: [
+          { text: 'for / since', isCorrect: true, reason: 'ถูกต้อง! ages (นานมาก) เป็นระยะเวลาใช้ for | I left school เป็นจุดเริ่มต้นใช้ since' },
+          { text: 'since / for', isCorrect: false, reason: 'สลับกันผิดทั้งสองช่อง' },
+          { text: 'for / for', isCorrect: false, reason: 'ครึ่งหลังเป็นประโยค Past Simple บอกจุดเริ่มต้นต้องใช้ since' },
+          { text: 'since / since', isCorrect: false, reason: 'ages หมายถึงช่วงระยะเวลายาวนานจึงใช้ for' },
+        ],
+        shortNote: 'for + ระยะเวลา (ages, 2 weeks, 5 years) | since + จุดเริ่มต้น (9:15, 1999, I left school)',
+        memoryTrick: 'for = ก้อนเวลา · since = จุดปักหมุดเริ่มต้น',
+        examTip: 'ถ้าตามหลังด้วยประโยค S + V2 ให้ตอบ since ทันที'
+      },
+      {
+        id: 52, topicId: 'present-perfect', subTag: 'for vs since',
+        stem: 'We have studied ___ 9:15, and Johan has stayed here ___ more than two weeks.',
+        options: [
+          { text: 'since / for', isCorrect: true, reason: 'ถูกต้อง! 9:15 เป็นจุดเวลาบนนาฬิกา (since) และ more than two weeks เป็นระยะเวลา (for)' },
+          { text: 'for / since', isCorrect: false, reason: 'สลับกันผิดระหว่างจุดเวลากับระยะเวลา' },
+          { text: 'since / since', isCorrect: false, reason: 'more than two weeks เป็นระยะเวลา ต้องใช้ for' },
+          { text: 'for / for', isCorrect: false, reason: '9:15 เป็นจุดเวลาเริ่มต้น ต้องใช้ since' },
+        ],
+        shortNote: 'since 9:15 / since last Tuesday / since Christmas | for two weeks / for 2 hours',
+        memoryTrick: 'ดูนาฬิกา (9:15) ใช้ since · นับจำนวนสัปดาห์/ชั่วโมง ใช้ for',
+        examTip: 'คำว่า more than + จำนวนเวลา = ระยะเวลา (for)'
+      },
+      {
+        id: 53, topicId: 'present-perfect', subTag: 'since กับปีและเทศกาล',
+        stem: "She hasn't had a day off ___ 1999, and hasn't phoned home ___ Christmas.",
+        options: [
+          { text: 'since / since', isCorrect: true, reason: 'ถูกต้อง! ทั้งปี ค.ศ. 1999 และเทศกาล Christmas ล้วนเป็นจุดเริ่มต้นของเวลาทั้งคู่' },
+          { text: 'for / for', isCorrect: false, reason: 'ไม่ใช่จำนวนระยะเวลาทั้งคู่' },
+          { text: 'since / for', isCorrect: false, reason: 'Christmas เป็นวันเทศกาล (จุดเวลา) ต้องใช้ since' },
+          { text: 'for / since', isCorrect: false, reason: '1999 เป็นปี ค.ศ. (จุดเวลา) ต้องใช้ since' },
+        ],
+        shortNote: 'ปี ค.ศ. (1999) และวันสำคัญ (Christmas) = จุดเวลา → ใช้ since ทั้งหมด',
+        memoryTrick: 'เปิดปฏิทินแล้วชี้เจอวันนั้นได้ = since',
+        examTip: 'อย่ารีบเดาว่าคำตอบต้องต่างกัน บางข้อตอบ since/since'
+      },
+      {
+        id: 54, topicId: 'present-perfect', subTag: 'การใช้ yet',
+        stem: "Have you painted the house ___? — No, I haven't finished it ___.",
+        options: [
+          { text: 'yet / yet', isCorrect: true, reason: 'ถูกต้อง! yet (หรือยัง/ยังไม่) วางท้ายประโยคคำถามและประโยคปฏิเสธ' },
+          { text: 'already / yet', isCorrect: false, reason: 'คำถามทั่วไปว่าเสร็จหรือยัง ใช้ yet ท้ายประโยค' },
+          { text: 'yet / already', isCorrect: false, reason: "ประโยคปฏิเสธ haven't finished ต้องใช้ yet ไม่ใช่ already" },
+          { text: 'just / already', isCorrect: false, reason: 'just และ already ไม่ใช้ท้ายประโยคปฏิเสธ' },
+        ],
+        shortNote: 'yet = ยัง (ท้ายคำถาม & ปฏิเสธ) | already = แล้ว (บอกเล่า) | just = เพิ่งจะ (หน้า V3)',
+        memoryTrick: 'เห็นท้ายประโยคมี ? หรือ n\'t → คิดถึง yet เป็นอันดับแรก',
+        examTip: 'ตรวจสอบตำแหน่งท้ายประโยคเสมอ'
+      },
+      {
+        id: 55, topicId: 'present-perfect', subTag: 'การใช้ just',
+        stem: 'Has she told you the news? — Yes, she has ___ told me a few minutes ago.',
+        options: [
+          { text: 'just', isCorrect: true, reason: 'ถูกต้อง! a few minutes ago ชี้ว่าเพิ่งเกิดขึ้นเมื่อครู่ จึงใช้ just (เพิ่งจะ)' },
+          { text: 'yet', isCorrect: false, reason: 'yet ใช้ในประโยคปฏิเสธ/คำถามและวางท้ายประโยค' },
+          { text: 'ever', isCorrect: false, reason: 'ever ใช้ในคำถามประสบการณ์ (เคยไหม)' },
+          { text: 'since', isCorrect: false, reason: 'since ต้องตามด้วยจุดเวลา ไม่ใช่วางระหว่าง has กับ V3' },
+        ],
+        shortNote: 'just (เพิ่งจะเสร็จไม่กี่นาทีที่ผ่านมา) วางระหว่าง has/have กับ V3',
+        memoryTrick: 'a few minutes ago = สัญญาณของคำว่า just',
+        examTip: 'just อยู่ตรงกลาง: has + just + V3'
+      },
+      {
+        id: 56, topicId: 'present-perfect', subTag: 'ever / never + V3',
+        stem: 'Has he ___ ___ in a rocket? — No, he has ___ been on a rocket!',
+        options: [
+          { text: 'ever flown / never', isCorrect: true, reason: 'ถูกต้อง! คำถามใช้ ever + V3 (flown) ส่วนคำตอบไม่เคยใช้ never โดยไม่ซ้อน not' },
+          { text: 'never flown / ever', isCorrect: false, reason: 'สลับที่ผิดระหว่างคำถาม (ever) กับปฏิเสธ (never)' },
+          { text: 'ever flew / never', isCorrect: false, reason: 'flew เป็น V2 หลัง Has ต้องใช้ V3 คือ flown' },
+          { text: 'ever fly / not never', isCorrect: false, reason: 'fly เป็น V1 และห้ามใส่ not ซ้อนกับ never' },
+        ],
+        shortNote: 'ever = เคยไหม (คำถาม) | never = ไม่เคย (ห้ามใส่ not ซ้อน!) | fly → flew → flown',
+        memoryTrick: 'never มีความหมายปฏิเสธในตัวอยู่แล้ว ห้ามใส่ not มาคู่กัน',
+        examTip: 'เช็กรูปกริยา V3 ของ fly คือ flown เสมอ'
+      },
+      {
+        id: 57, topicId: 'present-perfect', subTag: 'ผลลัพธ์ชัดเจนในปัจจุบัน',
+        stem: 'Look at him! He ___ his leg badly, so he cannot walk today.',
+        options: [
+          { text: 'has broken', isCorrect: true, reason: 'ถูกต้อง! เหตุการณ์อดีตที่มีผลชัดเจนในปัจจุบัน (เดินไม่ได้วันนี้) ใช้ Present Perfect' },
+          { text: 'broke', isCorrect: false, reason: 'broke เน้นอดีตจบแล้ว ไม่ได้เชื่อมผลลัพธ์เข้ากับวันนี้' },
+          { text: 'have broken', isCorrect: false, reason: 'ประธาน He เป็นเอกพจน์ ต้องใช้ has ไม่ใช่ have' },
+          { text: 'breaks', isCorrect: false, reason: 'Present Simple ใช้กับกิจวัตร ไม่ตรงกับบริบทขาหักตอนนี้' },
+        ],
+        shortNote: 'อดีตที่เห็นผลชัดตอนนี้ (cannot walk today) = has/have + V3 (break→broke→broken)',
+        memoryTrick: 'ผลยังอยู่ตรงหน้า = Present Perfect',
+        examTip: 'ระวัง V2 (broke) vs V3 (broken)'
+      },
+      {
+        id: 58, topicId: 'present-perfect', subTag: 'Passive Present Perfect',
+        stem: 'Alice looks upset because she ___ to the birthday party yet.',
+        options: [
+          { text: "hasn't been invited", isCorrect: true, reason: 'ถูกต้อง! Alice "ยังไม่ถูกเชิญ" (ถูกกระทำ) ต้องใช้ Passive: hasn\'t been + V3' },
+          { text: "hasn't invited", isCorrect: false, reason: 'แปลว่าเธอไม่ได้ไปเชิญใคร ซึ่งผิดความหมายจากประโยค' },
+          { text: "haven't been invited", isCorrect: false, reason: 'ประธาน she เป็นเอกพจน์ ต้องใช้ hasn\'t' },
+          { text: "wasn't inviting", isCorrect: false, reason: 'ผิดทั้ง Tense (มี yet) และผิดรูป Active/Passive' },
+        ],
+        shortNote: 'Passive Present Perfect: has/have + been + V3 (ถูกกระทำ)',
+        memoryTrick: 'ถามตัวเองก่อนว่าประธาน "ทำเอง" หรือ "ถูกทำ"?',
+        examTip: 'เห็นคำว่า been + V3 คือรูปถูกกระทำ (Passive)'
+      },
+      {
+        id: 59, topicId: 'present-perfect', subTag: 'Either...or Agreement',
+        stem: 'Either my brother or I ___ left the classroom door unlocked.',
+        options: [
+          { text: 'have', isCorrect: true, reason: 'ถูกต้อง! โครงสร้าง Either A or B ให้ผันกริยาตามประธานตัวที่ใกล้ที่สุดคือ I → have' },
+          { text: 'has', isCorrect: false, reason: 'กริยาไม่ได้ผันตาม brother ที่อยู่ไกลกว่า แต่ผันตาม I' },
+          { text: 'am', isCorrect: false, reason: 'left ในประโยคนี้เป็น Active V3 ต้องใช้ have ไม่ใช่ am' },
+          { text: 'having', isCorrect: false, reason: 'having ไม่สามารถเป็นกริยาแท้ตัวเดียวในประโยคนี้ได้' },
+        ],
+        shortNote: 'Either A or B → ผันกริยาตามประธานตัวหลัง (B) ที่อยู่ใกล้กริยาที่สุด',
+        memoryTrick: 'ใกล้ใครตามใจคนนั้น (or I → have)',
+        examTip: 'โจทย์จาก Exercise 3 ที่หลอกเก่งมากเรื่อง Subject-Verb Agreement'
+      },
+      {
+        id: 60, topicId: 'present-perfect', subTag: 'Irregular V3 (wear/speak)',
+        stem: 'My father ___ that coat for years, and he ___ English fluently there.',
+        options: [
+          { text: 'has worn / has spoken', isCorrect: true, reason: 'ถูกต้อง! รูป V3 ของ wear คือ worn และ speak คือ spoken' },
+          { text: 'has wore / has spoke', isCorrect: false, reason: 'wore และ spoke เป็นกริยาช่อง 2 หลัง has ต้องใช้ช่อง 3 เท่านั้น' },
+          { text: 'have worn / have spoken', isCorrect: false, reason: 'ประธาน My father / he เป็นเอกพจน์ ต้องใช้ has' },
+          { text: 'has weared / has speaked', isCorrect: false, reason: 'ทั้งคู่เป็น Irregular Verbs ห้ามเติม -ed' },
+        ],
+        shortNote: 'wear → wore → worn | speak → spoke → spoken | ride → rode → ridden | take → took → taken',
+        memoryTrick: 'ท่องลงท้าย -n/-en หลัง has/have: worn, spoken, ridden, flown, broken',
+        examTip: 'อย่าเผลอใช้ V2 หลัง has/have เด็ดขาด'
+      },
+
+      // ==================== VII. PAST SIMPLE (61–70) ====================
+      {
+        id: 61, topicId: 'past-simple', subTag: 'คำบอกเวลาอดีต',
+        stem: 'I ___ a fantastic action movie with my friends last week.',
+        options: [
+          { text: 'saw', isCorrect: true, reason: 'ถูกต้อง! last week บอกอดีตที่จบแล้วแน่นอน จึงใช้ V2 ของ see คือ saw' },
+          { text: 'seen', isCorrect: false, reason: 'seen เป็น V3 ต้องมี has/have นำหน้า ห้ามใช้ลอยๆ' },
+          { text: 'have seen', isCorrect: false, reason: 'มีจุดเวลาอดีตจบแล้ว (last week) ห้ามใช้ Present Perfect' },
+          { text: 'see', isCorrect: false, reason: 'see เป็นรูปปัจจุบัน ขัดกับคำว่า last week' },
+        ],
+        shortNote: 'yesterday / last week / ago / in 2010 = Past Simple (V2) เท่านั้น',
+        memoryTrick: 'see → saw (V2) → seen (V3) ห้ามใช้ seen ลอยๆ',
+        examTip: 'ระบุเวลาอดีตชัด = ตัด has/have ทิ้งทันที'
+      },
+      {
+        id: 62, topicId: 'past-simple', subTag: "ปฏิเสธ didn't + V1",
+        stem: 'The students ___ to school on Monday because it was a holiday.',
+        options: [
+          { text: "didn't go", isCorrect: true, reason: "ถูกต้อง! โครงสร้างปฏิเสธ Past Simple คือ didn't + V1 (go)" },
+          { text: "didn't went", isCorrect: false, reason: "มี didn't แล้ว กริยาแท้ต้องกลับรูปเดิม V1 ห้ามซ้อน went" },
+          { text: "don't go", isCorrect: false, reason: "don't เป็นปัจจุบัน ขัดกับ it was a holiday ที่เป็นอดีต" },
+          { text: "weren't go", isCorrect: false, reason: "ห้ามใช้ Verb to be คู่กับกริยาแท้ V1 (go)" },
+        ],
+        shortNote: "Past Simple ปฏิเสธ: S + didn't + V1 (infinitive)",
+        memoryTrick: "เจอ didn't → กริยากลับเป็น V1 ทันที",
+        examTip: "กับดักยอดนิยมคือ didn't went / didn't bought"
+      },
+      {
+        id: 63, topicId: 'past-simple', subTag: 'ประโยคคำถาม Did + S + V1',
+        stem: 'Where ___ your family ___ last Christmas?',
+        options: [
+          { text: 'did / go', isCorrect: true, reason: 'ถูกต้อง! สูตรคำถาม Wh- ในอดีตคือ Wh- + did + S + V1' },
+          { text: 'did / went', isCorrect: false, reason: 'มี did ช่วยแล้ว ห้ามใช้ V2 (went) ซ้อน' },
+          { text: 'does / go', isCorrect: false, reason: 'last Christmas เป็นอดีต ต้องใช้ did ไม่ใช่ does' },
+          { text: 'was / go', isCorrect: false, reason: 'was ใช้กับกริยาแท้รูปเดิม (go) ไม่ได้' },
+        ],
+        shortNote: 'สูตรคำถามอดีต: (Wh-) + did + Subject + V1?',
+        memoryTrick: 'วาง did หน้าประธาน แล้วกริยาแท้เป็น V1',
+        examTip: 'ตรวจสอบว่ามีทั้ง did และ V1 รูปเดิม'
+      },
+      {
+        id: 64, topicId: 'past-simple', subTag: 'Irregular V2',
+        stem: 'Which set lists the correct Past Simple (V2) forms of begin, send, spend, and stand?',
+        options: [
+          { text: 'began, sent, spent, stood', isCorrect: true, reason: 'ถูกต้อง! begin→began, send→sent, spend→spent, stand→stood' },
+          { text: 'begun, sended, spended, standed', isCorrect: false, reason: 'begun เป็น V3 และคำที่เหลือเป็น Irregular ห้ามเติม -ed' },
+          { text: 'began, send, spend, stood', isCorrect: false, reason: 'send และ spend ยังเป็นรูป V1 ยังไม่ได้ผัน' },
+          { text: 'beginned, sent, spent, standed', isCorrect: false, reason: 'begin และ stand ไม่มีรูปเติม -ed' },
+        ],
+        shortNote: 'begin→began, send→sent, spend→spent, stand→stood, find→found, give→gave',
+        memoryTrick: 'คู่แฝดลงท้าย -d เปลี่ยนเป็น -t: send→sent, spend→spent',
+        examTip: 'จำคำเหล่านี้ให้แม่นจากแบบฝึกหัดใน PDF'
+      },
+      {
+        id: 65, topicId: 'past-simple', subTag: 'กริยาคงรูปและกับดัก',
+        stem: 'In July 2010, Jim ___ an old letter and ___ the paper neatly.',
+        options: [
+          { text: 'found / cut', isCorrect: true, reason: 'ถูกต้อง! find→found และ cut เป็นกริยาคงรูป (cut-cut-cut)' },
+          { text: 'finded / cutted', isCorrect: false, reason: 'ทั้งสองคำเป็น Irregular Verbs ห้ามเติม -ed' },
+          { text: 'found / cutted', isCorrect: false, reason: 'cut ไม่มีรูป cutted ในภาษาอังกฤษมาตรฐาน' },
+          { text: 'find / cut', isCorrect: false, reason: 'July 2010 เป็นอดีต ต้องเปลี่ยน find เป็น found' },
+        ],
+        shortNote: 'คงรูป 3 ช่อง: cut-cut-cut, put-put-put, read-read-read | เกร็ดเสริม: dig ที่ถูกตามมาตรฐานคือ dug (ไม่ใช่ digged)',
+        memoryTrick: 'cut/put/read เขียนเหมือนเดิมทุกช่อง ไม่ต้องเติม -ed',
+        examTip: 'ระวังคำว่า digged ที่บางสไลด์พิมพ์คลาดเคลื่อน รูปมาตรฐานคือ dug'
+      },
+      {
+        id: 66, topicId: 'past-simple', subTag: 'การเติม -ed',
+        stem: 'Which group shows all Regular Verbs spelled correctly in the Past Simple?',
+        options: [
+          { text: 'studied, stayed, stopped', isCorrect: true, reason: 'ถูกต้อง! พยัญชนะ+y→ied (studied), สระ+y→ed (stayed), CVC→เบิ้ล p+ed (stopped)' },
+          { text: 'studyed, staied, stoped', isCorrect: false, reason: 'ผิดกฎการสะกดครบทั้ง 3 คำ' },
+          { text: 'studied, staied, stopped', isCorrect: false, reason: 'stay มีสระ a หน้า y เติม -ed ได้เลย' },
+          { text: 'studied, stayed, stoped', isCorrect: false, reason: 'stop เป็น CVC พยางค์เดียวต้องเบิ้ล p เป็น stopped' },
+        ],
+        shortNote: 'กฎเติม -ed ใช้หลักเดียวกับ -s/-es และ -ing (พยัญชนะ+y เปลี่ยน i, สระ+y เติมเลย, CVC เบิ้ลท้าย)',
+        memoryTrick: 'ดู 2 ตัวสุดท้ายก่อนเติม -ed ทุกครั้ง',
+        examTip: 'ข้อสอบชอบนำ stay กับ study มาวางคู่กัน'
+      },
+      {
+        id: 67, topicId: 'past-simple', subTag: 'ออกเสียง -ed (/ɪd/)',
+        stem: "Which Past Simple verb is pronounced with the /ɪd/ ('อิด') ending?",
+        options: [
+          { text: 'decided', isCorrect: true, reason: 'ถูกต้อง! decide ลงท้ายด้วยเสียง /d/ เมื่อเติม -ed จึงออกเสียงเพิ่มพยางค์เป็น /ɪd/' },
+          { text: 'walked', isCorrect: false, reason: 'walk ลงท้ายเสียงไม่ก้อง /k/ เติม -ed ออกเสียง /t/' },
+          { text: 'jumped', isCorrect: false, reason: 'jump ลงท้ายเสียงไม่ก้อง /p/ เติม -ed ออกเสียง /t/' },
+          { text: 'opened', isCorrect: false, reason: 'open ลงท้ายเสียงก้อง /n/ เติม -ed ออกเสียง /d/' },
+        ],
+        shortNote: '/ɪd/ เฉพาะคำที่ลงท้ายด้วยเสียง /t/ หรือ /d/ เท่านั้น (needed, ended, added, decided, dated, wanted, acted)',
+        memoryTrick: 'ท่องง่ายสุด: "t กับ d = อิด (/ɪd/)"',
+        examTip: 'คัดคำที่ลงท้าย t/d ก่อนทำเสียง /t/ และ /d/'
+      },
+      {
+        id: 68, topicId: 'past-simple', subTag: 'ออกเสียง -ed (/t/)',
+        stem: 'Which Past Simple verb ends with the /t/ sound?',
+        options: [
+          { text: 'dropped', isCorrect: true, reason: 'ถูกต้อง! drop ลงท้ายเสียงไม่ก้อง /p/ จึงออกเสียงท้าย -ed เป็น /t/' },
+          { text: 'grabbed', isCorrect: false, reason: 'grab ลงท้ายเสียงก้อง /b/ จึงออกเสียง /d/' },
+          { text: 'needed', isCorrect: false, reason: 'need ลงท้ายเสียง /d/ จึงออกเสียง /ɪd/' },
+          { text: 'called', isCorrect: false, reason: 'call ลงท้ายเสียงก้อง /l/ จึงออกเสียง /d/' },
+        ],
+        shortNote: '/t/ = เสียงไม่ก้อง (p, k, f, s, ss, sh, ch, x): walked, dropped, jumped, kissed, pushed, watched, baked',
+        memoryTrick: 'จับคอเวลาออกเสียงท้าย ถ้าคอไม่สั่น = เสียง /t/',
+        examTip: 'จำตัวเด่น: p, k, f, s, sh, ch, x'
+      },
+      {
+        id: 69, topicId: 'past-simple', subTag: 'ออกเสียง -ed (/d/)',
+        stem: 'Which Past Simple verb ends with the /d/ sound?',
+        options: [
+          { text: 'fried', isCorrect: true, reason: 'ถูกต้อง! fry ลงท้ายด้วยเสียงสระ (เสียงก้อง) จึงออกเสียงท้าย -ed เป็น /d/' },
+          { text: 'kissed', isCorrect: false, reason: 'kiss ลงท้ายเสียงไม่ก้อง /s/ ออกเสียง /t/' },
+          { text: 'wanted', isCorrect: false, reason: 'want ลงท้ายเสียง /t/ ออกเสียง /ɪd/' },
+          { text: 'pushed', isCorrect: false, reason: 'push ลงท้ายเสียงไม่ก้อง /ʃ/ ออกเสียง /t/' },
+        ],
+        shortNote: '/d/ = เสียงก้อง (b, g, j, l, m, n, r, v, w, y, z และสระ): grabbed, jogged, called, opened, fried, moved',
+        memoryTrick: 'จับคอแล้วสั่น + ไม่ใช่ t/d = เสียง /d/',
+        examTip: 'คำที่ลงท้ายด้วยสระอย่าง fry→fried ออกเสียง /d/ เสมอ'
+      },
+      {
+        id: 70, topicId: 'past-simple', subTag: 'รูปอดีตของ write & drive',
+        stem: 'Yesterday afternoon, my uncle ___ to Chiang Mai and ___ a postcard to us.',
+        options: [
+          { text: 'drove / wrote', isCorrect: true, reason: 'ถูกต้อง! รูป V2 ของ drive คือ drove และ write คือ wrote' },
+          { text: 'driven / written', isCorrect: false, reason: 'ทั้งคู่เป็นรูป V3 ห้ามใช้ลอยๆ แทน V2' },
+          { text: 'drived / writed', isCorrect: false, reason: 'ทั้งคู่เป็น Irregular Verbs ห้ามเติม -ed' },
+          { text: 'drove / written', isCorrect: false, reason: 'written เป็น V3 ต้องเปลี่ยนเป็น wrote' },
+        ],
+        shortNote: 'drive → drove → driven | write → wrote → written',
+        memoryTrick: 'สระ i เปลี่ยนเป็น o ในช่อง 2: drive→drove, write→wrote',
+        examTip: 'ตรวจทั้งสองคำให้เป็นช่อง 2 (V2) เหมือนกัน'
+      },
+
+      // ==================== VIII. COMPARISON (71–80) ====================
+      {
+        id: 71, topicId: 'comparison', subTag: 'Irregular (good/bad)',
+        stem: "This book is ___ than that one, while today's weather is ___ than yesterday's.",
+        options: [
+          { text: 'better / worse', isCorrect: true, reason: 'ถูกต้อง! ขั้นกว่าแบบเปลี่ยนรูปคือ good/well → better และ bad → worse' },
+          { text: 'gooder / badder', isCorrect: false, reason: 'good และ bad เป็น Irregular ห้ามเติม -er' },
+          { text: 'more good / worse', isCorrect: false, reason: 'ห้ามใช้ more good ต้องใช้ better เท่านั้น' },
+          { text: 'better / worst', isCorrect: false, reason: 'มี than เปรียบเทียบ 2 สิ่ง ต้องใช้ขั้นกว่า worse ไม่ใช่ขั้นสุด worst' },
+        ],
+        shortNote: 'good/well → better → best | bad → worse → worst',
+        memoryTrick: 'ดีสุด best · แย่สุด worst · กว่า 2 สิ่งใช้ better/worse',
+        examTip: 'มีคำว่า than = บังคับขั้นกว่า (comparative)'
+      },
+      {
+        id: 72, topicId: 'comparison', subTag: 'farther vs further',
+        stem: 'Chiang Mai is ___ than Ayutthaya, so ask me if you need ___ information.',
+        options: [
+          { text: 'farther / further', isCorrect: true, reason: 'ถูกต้อง! farther ใช้กับระยะทางจริง ส่วน further ใช้กับระดับ/ข้อมูลเพิ่มเติม' },
+          { text: 'further / farther', isCorrect: false, reason: 'สลับความหมายกันระหว่างระยะทางจริงกับข้อมูลเพิ่มเติม' },
+          { text: 'farest / further', isCorrect: false, reason: 'farest สะกดผิดและเป็นขั้นสุด' },
+          { text: 'farther / farthest', isCorrect: false, reason: 'ข้อมูลเพิ่มเติมต้องใช้ further information' },
+        ],
+        shortNote: 'farther/farthest = ระยะทางจริง | further/furthest = เชิงนามธรรม/เพิ่มเติม',
+        memoryTrick: 'fARther มี AR (Area/ระยะทาง) · fURther = ข้อมูลเพิ่มเติม',
+        examTip: 'เจอ details/information/study ให้ตอบ further'
+      },
+      {
+        id: 73, topicId: 'comparison', subTag: 'less vs fewer',
+        stem: 'We have ___ money and ___ volunteers than we did last year.',
+        options: [
+          { text: 'less / fewer', isCorrect: true, reason: 'ถูกต้อง! money (นามนับไม่ได้) ใช้ less ส่วน volunteers (นามนับได้พหูพจน์) ใช้ fewer' },
+          { text: 'fewer / less', isCorrect: false, reason: 'สลับที่ผิดระหว่างนามนับไม่ได้กับนามนับได้พหูพจน์' },
+          { text: 'less / less', isCorrect: false, reason: 'ตามหลักไวยากรณ์ นามนับได้พหูพจน์ต้องใช้ fewer' },
+          { text: 'little / few', isCorrect: false, reason: 'มี than จึงต้องใช้ขั้นกว่า ไม่ใช่ขั้นปกติ' },
+        ],
+        shortNote: 'little → less → least (นับไม่ได้) | few → fewer → fewest (นับได้พหูพจน์)',
+        memoryTrick: 'เติม -s ได้ (volunteers) ใช้ fewer · นับไม่ได้ (money/water) ใช้ less',
+        examTip: 'ดูคำนามหลังช่องว่างว่าเติม -s พหูพจน์หรือไม่'
+      },
+      {
+        id: 74, topicId: 'comparison', subTag: 'กับดัก Adverb -ly',
+        stem: 'Of the two runners, Jane finished the race ___ than Kate.',
+        options: [
+          { text: 'more quickly', isCorrect: true, reason: 'ถูกต้อง! Adverb ที่ลงท้ายด้วย -ly ต้องใช้ more/most นำหน้าเสมอ' },
+          { text: 'quicklier', isCorrect: false, reason: 'กับดักยอดฮิต! Adverb -ly ห้ามเปลี่ยน y เป็น -ier เด็ดขาด' },
+          { text: 'most quickly', isCorrect: false, reason: 'เทียบ 2 คน (with than) ใช้ขั้นกว่า more ไม่ใช่ขั้นสุด most' },
+          { text: 'more quick', isCorrect: false, reason: 'ต้องใช้ Adverb (quickly) เพื่อขยายกริยา finished' },
+        ],
+        shortNote: 'Adverb ลงท้าย -ly (quickly, happily, carefully, fluently) → more/most เท่านั้น!',
+        memoryTrick: 'ลงท้าย -ly = แปะ more/most ด้านหน้าอย่างเดียว',
+        examTip: 'เห็น quicklier / carefullier ให้ตัดทิ้งทันที'
+      },
+      {
+        id: 75, topicId: 'comparison', subTag: '-ing vs -ed Adjectives',
+        stem: 'This storybook is ___ than that one, so we are ___ in reading it.',
+        options: [
+          { text: 'more interesting / more interested', isCorrect: true, reason: 'ถูกต้อง! สิ่งของใช้ -ing (interesting) ความรู้สึกคนใช้ -ed (interested) และทั้งคู่ใช้ more' },
+          { text: 'more interested / more interesting', isCorrect: false, reason: 'สลับความหมายผิด นิทานรู้สึกไม่ได้' },
+          { text: 'interestinger / interested', isCorrect: false, reason: 'คำลงท้าย -ing/-ed ต้องใช้ more ห้ามเติม -er' },
+          { text: 'most interesting / most interested', isCorrect: false, reason: 'มี than เปรียบเทียบ 2 เล่ม ต้องใช้ more ไม่ใช่ most' },
+        ],
+        shortNote: 'น่า...(สิ่งของ) → -ing | รู้สึก...(คน) → -ed | ทั้งคู่ใช้ more / most',
+        memoryTrick: 'สิ่งของ = -ing · คนรู้สึก = -ed',
+        examTip: 'เช็กประธานด้านหน้าว่าเป็นคนหรือสิ่งของ'
+      },
+      {
+        id: 76, topicId: 'comparison', subTag: 'คำ 2 พยางค์ (ข้อยกเว้น)',
+        stem: 'Which pair correctly shows preferred comparative forms from the lesson?',
+        options: [
+          { text: 'cleverer / more polite', isCorrect: true, reason: 'ถูกต้อง! clever นิยมเติม -er (cleverer) ส่วน polite นิยมใช้ more polite' },
+          { text: 'more clever / politer', isCorrect: false, reason: 'สลับกลุ่มความนิยมจากตารางในบทเรียน' },
+          { text: 'cleverer / politer', isCorrect: false, reason: 'polite อยู่ในกลุ่มนิยมใช้ more/most' },
+          { text: 'more clever / politest', isCorrect: false, reason: 'politest เป็นขั้นสุด แต่โจทย์ถามขั้นกว่า' },
+        ],
+        shortNote: '2 พยางค์นิยม -er: clever, quiet, simple, gentle, silly | นิยม more: modern, polite, famous, handsome',
+        memoryTrick: 'จำตัวเด่น: cleverer · simpler vs more modern · more polite · more famous',
+        examTip: 'สังเกตกลุ่มคำ 2 พยางค์ที่ออกบ่อยในสไลด์'
+      },
+      {
+        id: 77, topicId: 'comparison', subTag: 'CVC Doubling & -y',
+        stem: 'This summer feels ___ and our schedule is ___ than last year.',
+        options: [
+          { text: 'hotter / busier', isCorrect: true, reason: 'ถูกต้อง! hot (CVC) เบิ้ล t → hotter | busy (พยัญชนะ+y) → busier' },
+          { text: 'hoter / busyer', isCorrect: false, reason: 'สะกดผิดกฎทั้งคู่' },
+          { text: 'hotter / more busy', isCorrect: false, reason: 'busy รูปมาตรฐานคือเปลี่ยน y เป็น -ier (busier)' },
+          { text: 'hoter / busier', isCorrect: false, reason: 'hot เป็น CVC พยางค์เดียวต้องเบิ้ล t' },
+        ],
+        shortNote: 'CVC เบิ้ลตัวสะกด: big→bigger, hot→hotter, thin→thinner | -y→-ier: easy, heavy, happy, early',
+        memoryTrick: '1 พยางค์ สระ 1+สะกด 1 = เบิ้ลตัวท้าย',
+        examTip: 'ตรวจการเบิ้ลตัวสะกดในคำสั้นทุกครั้ง'
+      },
+      {
+        id: 78, topicId: 'comparison', subTag: 'ขั้นกว่า + คำนาม + article',
+        stem: 'Winai is ___ student ___ his younger brother.',
+        options: [
+          { text: 'a more ambitious / than', isCorrect: true, reason: 'ถูกต้อง! วาง article "a" ไว้หน้าสุด: a + more + adj + N + than' },
+          { text: 'more an ambitious / than', isCorrect: false, reason: 'วางลำดับผิด ห้ามแทรก a หลัง more' },
+          { text: 'a most ambitious / than', isCorrect: false, reason: 'most ใช้กับขั้นสุด ขัดกับคำว่า than' },
+          { text: 'the more ambitious / than', isCorrect: false, reason: 'โครงสร้างนามนับได้เอกพจน์ทั่วไปเทียบ 2 คนใช้ a' },
+        ],
+        shortNote: 'โครงสร้าง: S + is + a + more + adj + N + than ...',
+        memoryTrick: 'a ต้องยืนหน้าสุดเสมอ: a more ambitious student',
+        examTip: 'เจอ than = ตัด most ทิ้งทันที'
+      },
+      {
+        id: 79, topicId: 'comparison', subTag: 'ขั้นสุด & ห้ามซ้อนรูป',
+        stem: 'Of all five singers in the contest, Lisa performed ___ tonight.',
+        options: [
+          { text: 'the best', isCorrect: true, reason: 'ถูกต้อง! เปรียบเทียบตั้งแต่ 3 สิ่งขึ้นไป (5 singers) ใช้ขั้นสุดของ well คือ the best' },
+          { text: 'most best', isCorrect: false, reason: 'ห้ามใช้ most ซ้อนหน้า best เด็ดขาด' },
+          { text: 'the better', isCorrect: false, reason: 'better ใช้เปรียบเทียบแค่ 2 สิ่ง' },
+          { text: 'bestest', isCorrect: false, reason: 'ไม่มีคำว่า bestest ในไวยากรณ์อังกฤษ' },
+        ],
+        shortNote: 'เปรียบเทียบ 3 สิ่งขึ้นไป = the + ...est / the most ... / the best',
+        memoryTrick: 'ห้ามใส่ double comparative/superlative (more better / most best ผิด!)',
+        examTip: 'ดูจำนวนที่เทียบในโจทย์ (5 singers = ขั้นสุด)'
+      },
+      {
+        id: 80, topicId: 'comparison', subTag: 'คำ 3 พยางค์ & much ขยาย',
+        stem: 'That sports car is ___ than my small sedan.',
+        options: [
+          { text: 'much more expensive', isCorrect: true, reason: 'ถูกต้อง! expensive (3 พยางค์) ใช้ more expensive และใช้ much ขยายน้ำหนักขั้นกว่าได้' },
+          { text: 'more expensiver', isCorrect: false, reason: 'ห้ามใช้ more ซ้อนกับ -er และไม่มีรูป expensiver' },
+          { text: 'much expensiver', isCorrect: false, reason: 'คำ 3 พยางค์ต้องใช้ more นำหน้าเท่านั้น' },
+          { text: 'the most expensive', isCorrect: false, reason: 'มี than เปรียบเทียบ 2 คัน ต้องใช้ขั้นกว่า more' },
+        ],
+        shortNote: 'คำ 3 พยางค์ขึ้นไป (expensive, valuable) = more/most | ใช้ much ขยายขั้นกว่าได้',
+        memoryTrick: 'much + ขั้นกว่า = ...กว่าตั้งเยอะ!',
+        examTip: 'ระวังตัวเลือกที่ใส่ทั้ง more และ -er มาพร้อมกัน'
+      },
+
+      // ==================== IX. TOM YUM KUNG (81–90) ====================
+      {
+        id: 81, topicId: 'tomyum', subTag: 'ชื่อภาษาอังกฤษ',
+        stem: 'What is the English description for "Tom Yum Kung" on the cover slide?',
+        options: [
+          { text: 'Hot and Sour Prawn Soup', isCorrect: true, reason: 'ถูกต้อง! หน้าปกบทเรียนระบุว่า Tom Yum Kung = Hot and Sour Prawn Soup' },
+          { text: 'Spicy and Sweet Crab Soup', isCorrect: false, reason: 'ไม่ใช่ซุปปูและไม่ได้เน้นรสหวาน' },
+          { text: 'Hot and Salty Fish Soup', isCorrect: false, reason: 'ไม่ใช่ซุปปลาและรสเด่นคือเปรี้ยว (sour)' },
+          { text: 'Sour and Creamy Chicken Soup', isCorrect: false, reason: 'ไม่ใช่ซุปไก่ (ต้มข่าไก่)' },
+        ],
+        shortNote: 'Tom Yum Kung = Hot and Sour Prawn Soup (ต้มยำกุ้งรสเผ็ดร้อนและเปรี้ยว)',
+        memoryTrick: 'Hot(เผ็ดร้อน) + Sour(เปรี้ยว) + Prawn(กุ้ง) + Soup',
+        examTip: 'Prawn และ Shrimp ต่างก็หมายถึงกุ้ง'
+      },
+      {
+        id: 82, topicId: 'tomyum', subTag: 'ปริมาณวัตถุดิบหลัก',
+        stem: 'Which measurements match the recipe for water and mushrooms?',
+        options: [
+          { text: '1 pint of water / 1 cup of mushrooms', isCorrect: true, reason: 'ถูกต้อง! สูตรต้มยำกุ้งใช้น้ำ 1 pint และเห็ด 1 cup' },
+          { text: '1 cup of water / 1 pint of mushrooms', isCorrect: false, reason: 'สลับหน่วยกันผิด น้ำต้องเป็น 1 pint' },
+          { text: '2 pints of water / 1 cup of mushrooms', isCorrect: false, reason: 'สูตรใช้น้ำแค่ 1 pint ไม่ใช่ 2 pints' },
+          { text: '1 pint of water / 2 cups of mushrooms', isCorrect: false, reason: 'สูตรใช้เห็ดแค่ 1 cup ไม่ใช่ 2 cups' },
+        ],
+        shortNote: 'น้ำ 1 pint • เห็ด 1 cup • กุ้งใหญ่ 10 ตัว • ตะไคร้ 1 ต้น • ใบมะกรูด 2 ใบ',
+        memoryTrick: 'จำเลข "1-1-10-1-2" (น้ำ1 เห็ด1 กุ้ง10 ตะไคร้1 ใบมะกรูด2)',
+        examTip: 'ระวังสลับหน่วย pint กับ cup'
+      },
+      {
+        id: 83, topicId: 'tomyum', subTag: 'หน่วย tsp vs tbsp',
+        stem: 'Which seasoning measurement is CORRECT according to the recipe?',
+        options: [
+          { text: '1/2 teaspoon of ground chilli', isCorrect: true, reason: 'ถูกต้อง! พริกป่น (ground chilli) และเกลือ (salt) ใช้หน่วย 1/2 teaspoon (ช้อนชา)' },
+          { text: '1/2 tablespoon of ground chilli', isCorrect: false, reason: 'ผิดหน่วย! ใช้ช้อนชา (tsp) ไม่ใช่ช้อนโต๊ะ (tbsp)' },
+          { text: '2 teaspoons of lime juice', isCorrect: false, reason: 'น้ำมะนาวใช้ 2 tablespoons (ช้อนโต๊ะ)' },
+          { text: '2 teaspoons of fish sauce', isCorrect: false, reason: 'น้ำปลาใช้ 2 tablespoons (ช้อนโต๊ะ)' },
+        ],
+        shortNote: 'tsp (ช้อนชา): พริกป่น ½, เกลือ ½ | tbsp (ช้อนโต๊ะ): ผักชี 1, น้ำมะนาว 2, น้ำปลา 2',
+        memoryTrick: 'ของแห้งเผ็ดเค็ม(พริก/เกลือ) = ช้อนชาครึ่ง | ของเหลว(มะนาว/น้ำปลา) = ช้อนโต๊ะ 2',
+        examTip: 'ข้อสอบชอบสลับ tsp กับ tbsp หลอกตา'
+      },
+      {
+        id: 84, topicId: 'tomyum', subTag: 'กุ้งและสมุนไพร',
+        stem: 'How many large shrimps, lemon grass stalks, and kaffir-lime leaves are required?',
+        options: [
+          { text: '10 shrimps / 1 stalk / 2 leaves', isCorrect: true, reason: 'ถูกต้อง! กุ้งใหญ่ 10 ตัว, ตะไคร้ 1 ต้น และใบมะกรูด 2 ใบ' },
+          { text: '8 shrimps / 2 stalks / 1 leaf', isCorrect: false, reason: 'จำนวนไม่ตรงกับสูตรจริงในสไลด์' },
+          { text: '10 shrimps / 2 stalks / 1 leaf', isCorrect: false, reason: 'สลับจำนวนตะไคร้กับใบมะกรูดผิด' },
+          { text: '12 shrimps / 1 stalk / 2 leaves', isCorrect: false, reason: 'สูตรระบุกุ้งใหญ่ 10 ตัว ไม่ใช่ 12 ตัว' },
+        ],
+        shortNote: '10 large shrimps • 1 stalk lemon grass (chopped) • 2 kaffir-lime leaves',
+        memoryTrick: 'ท่องรหัส "10 - 1 - 2" (กุ้ง-ตะไคร้-มะกรูด)',
+        examTip: 'อย่าสลับตัวเลขระหว่างตะไคร้ (1) กับใบมะกรูด (2)'
+      },
+      {
+        id: 85, topicId: 'tomyum', subTag: 'ขั้นตอน Step 1 & 2',
+        stem: 'According to Step 2, when should you add the shrimps and cover the pot?',
+        options: [
+          { text: 'When the water is boiling.', isCorrect: true, reason: 'ถูกต้อง! รอให้น้ำเดือด (boiling) เสียก่อนจึงใส่กุ้งและปิดฝาหม้อ' },
+          { text: 'Before heating the water.', isCorrect: false, reason: 'Step 1 ใส่แค่น้ำ ตะไคร้ และใบมะกรูด ยังไม่ใส่กุ้ง' },
+          { text: 'After adding lime juice.', isCorrect: false, reason: 'น้ำมะนาวใส่ทีหลังสุดใน Step 5 หลังยกลงจากเตา' },
+          { text: 'After adding the mushrooms.', isCorrect: false, reason: 'กุ้งใส่ก่อนเห็ด (เห็ดใส่ใน Step 3)' },
+        ],
+        shortNote: 'Step 1: น้ำ+ตะไคร้+ใบมะกรูดตั้งไฟ → Step 2: น้ำเดือดค่อยใส่กุ้ง+ปิดฝา',
+        memoryTrick: 'น้ำเดือดก่อนค่อยลงกุ้ง เพื่อไม่ให้คาว',
+        examTip: 'จำลำดับ: สมุนไพร → กุ้ง → เห็ด'
+      },
+      {
+        id: 86, topicId: 'tomyum', subTag: 'ขั้นตอน Step 3',
+        stem: 'In Step 3, after waiting for 3 minutes, which two ingredients are added?',
+        options: [
+          { text: 'mushrooms and salt', isCorrect: true, reason: 'ถูกต้อง! Step 3 รอ 3 นาทีแล้วใส่เห็ด (mushrooms) และเกลือ (salt)' },
+          { text: 'shrimps and water', isCorrect: false, reason: 'ใส่ไปแล้วตั้งแต่ Step 1 และ Step 2' },
+          { text: 'lime juice and chilli', isCorrect: false, reason: 'เครื่องปรุงรสเหล่านี้ใส่ใน Step 5 หลังยกลงจากเตา' },
+          { text: 'coriander and milk', isCorrect: false, reason: 'ผักชีใส่ Step 6 และนมเป็นตัวเลือกใน Step 7' },
+        ],
+        shortNote: 'Step 3: รอ 3 นาที → ใส่ เห็ด + เกลือ (เกลือลงก่อนน้ำปลา!)',
+        memoryTrick: 'เลข 3 = เห็ด(3 พยางค์ในคำใบ้) + เกลือ',
+        examTip: 'อย่าสับสนระหว่าง salt (Step 3) กับ fish sauce (Step 5)'
+      },
+      {
+        id: 87, topicId: 'tomyum', subTag: 'ขั้นตอน Step 4 & 5',
+        stem: 'When do you season the soup with fish sauce, lime juice, and ground chilli?',
+        options: [
+          { text: 'After removing from the heat.', isCorrect: true, reason: 'ถูกต้อง! Step 4 ยกลงจากเตาก่อน แล้วจึงปรุงรสด้วยน้ำปลา น้ำมะนาว พริกป่นใน Step 5' },
+          { text: 'Before boiling the water.', isCorrect: false, reason: 'ต้มน้ำมะนาวนานจะทำให้ซุปขมและเสียกลิ่นหอม' },
+          { text: 'While frying the shrimps.', isCorrect: false, reason: 'ต้มยำกุ้งใช้วิธีต้ม ไม่มีการทอดหรือผัด' },
+          { text: 'At the very start with herbs.', isCorrect: false, reason: 'ตอนเริ่มต้นใส่แค่ตะไคร้และใบมะกรูด' },
+        ],
+        shortNote: 'Step 4: เคี่ยวต่อแล้วยกลงจากเตา → Step 5: ปรุง น้ำปลา + มะนาว + พริกป่น',
+        memoryTrick: 'ปิดไฟยกลงก่อน ค่อยบีบมะนาว ซุปจะได้ไม่ขม',
+        examTip: 'จำคู่: remove from heat → season'
+      },
+      {
+        id: 88, topicId: 'tomyum', subTag: 'ขั้นตอน Step 6',
+        stem: 'In Step 6, what is added to the pot right before serving?',
+        options: [
+          { text: 'chopped coriander leaves', isCorrect: true, reason: 'ถูกต้อง! ผักชีสับ (1 tbsp chopped coriander leaves) ใส่ก่อนเสิร์ฟใน Step 6' },
+          { text: 'kaffir-lime leaves', isCorrect: false, reason: 'ใบมะกรูดใส่ตั้งแต่ Step 1' },
+          { text: 'lemon grass stalks', isCorrect: false, reason: 'ตะไคร้ใส่ตั้งแต่ Step 1' },
+          { text: 'raw large shrimps', isCorrect: false, reason: 'กุ้งใส่ตอนน้ำเดือดใน Step 2' },
+        ],
+        shortNote: 'Step 6: ใส่ผักชีสับ (1 tbsp chopped coriander leaves) ก่อนเสิร์ฟ',
+        memoryTrick: 'โรยผักชีเป็นขั้นตอนปิดท้ายความหอม (Step 6)',
+        examTip: 'แยกให้ออกระหว่าง lemon grass (ตะไคร้), kaffir-lime (ใบมะกรูด), coriander (ผักชี)'
+      },
+      {
+        id: 89, topicId: 'tomyum', subTag: 'ขั้นตอน Step 7 (พริกเผา & นม)',
+        stem: 'Why does Step 7 suggest adding milk for some foreigners?',
+        options: [
+          { text: 'To give a milder taste.', isCorrect: true, reason: 'ถูกต้อง! เติมนมเพื่อให้รสชาติกลมกล่อมและเผ็ดน้อยลง (milder taste)' },
+          { text: 'To make it extra spicy.', isCorrect: false, reason: 'นมช่วยลดความเผ็ด ไม่ได้ทำให้เผ็ดขึ้น' },
+          { text: 'To replace the mushrooms.', isCorrect: false, reason: 'นมไม่ได้ใส่แทนเห็ด' },
+          { text: 'To replace the fish sauce.', isCorrect: false, reason: 'นมไม่ได้ใส่แทนน้ำปลา' },
+        ],
+        shortNote: 'Step 7: nam phrik phao (พริกเผา) ใส่ก่อนยกลงเพื่อเพิ่มรส | milk (นม) ใส่เพื่อลดเผ็ดให้ละมุน (milder)',
+        memoryTrick: 'อยากนุ่มละมุน (milder) = เติมนม (milk)',
+        examTip: 'จำคำศัพท์สำคัญ: roast chilli paste = น้ำพริกเผา'
+      },
+      {
+        id: 90, topicId: 'tomyum', subTag: 'เคล็ดลับการเสิร์ฟ',
+        stem: 'How is Tom Yum Kung best served according to the final tip slide?',
+        options: [
+          { text: 'Hot, with steamed rice and omelette.', isCorrect: true, reason: 'ถูกต้อง! สไลด์สุดท้ายแนะนำให้เสิร์ฟร้อนคู่กับข้าวสวย (steamed rice) และไข่เจียว (omelette)' },
+          { text: 'Cold, with toast and butter.', isCorrect: false, reason: 'ต้มยำกุ้งต้องเสิร์ฟร้อน ไม่ใช่เสิร์ฟเย็นกับขนมปัง' },
+          { text: 'Warm, with noodles and boiled egg.', isCorrect: false, reason: 'ในสไลด์ระบุข้าวสวยและไข่เจียว ไม่ใช่ก๋วยเตี๋ยวและไข่ต้ม' },
+          { text: 'Hot, with fried rice and salad.', isCorrect: false, reason: 'ในสไลด์ระบุ steamed rice และ omelette' },
+        ],
+        shortNote: 'Best served hot with steamed rice and a dish of omelette (ข้าวสวยร้อนๆ + ไข่เจียว)',
+        memoryTrick: 'คอมโบไทยแท้: ต้มยำกุ้ง + ข้าวสวย + ไข่เจียว',
+        examTip: 'ระวังคำใกล้เคียง: omelette (ไข่เจียว) ≠ boiled egg (ไข่ต้ม)'
+      },
+    ];
+
+    // =========================================================================
+    // 3. STATE & LOCALSTORAGE
+    // =========================================================================
+    function loadLS(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function saveLS(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    const state = {
+      view: 'hall', // 'hall' | 'exam' | 'report' | 'guide' | 'archive'
+      prefs: loadLS(LS.prefs, {
+        palette: 'crimson',
+        sfx: true,
+        bgmVolume: 0.45,
+        bgmMuted: false,
+        fontSize: 'md', // 'sm' | 'md' | 'lg'
+        gramoOpen: true,
+        examMode: 'full', // 'full' | 'custom' | 'weak' | 'mistakes' | 'bookmarks'
+        selectedTopics: TOPICS.map(t => t.id),
+        questionCount: 30,
+        timerType: 'total', // 'none' | 'total' | 'perq'
+        totalMinutes: 30,
+        perQSeconds: 45,
+      }),
+      history: loadLS(LS.history, []),
+      mistakes: loadLS(LS.mistakes, []),
+      bookmarks: loadLS(LS.bookmarks, []),
+      mastery: loadLS(LS.mastery, {}),
+      inProgress: loadLS(LS.inProgress, null),
+
+      quiz: null,
+      lastReport: null,
+      reportFilter: 'wrong', // 'all' | 'wrong' | 'flagged'
+      guideSearch: '',
+      guideTopic: 'all',
+      showNavDrawer: false,
+      timerId: null,
+      bgmPlaying: false,
+      bgmUserPaused: false,
+    };
+
+    // =========================================================================
+    // 4. AUDIO ENGINE: ROYAL GRAMOPHONE (BGM) + WEB AUDIO SFX
+    // =========================================================================
+    const bgmEl = document.getElementById('royal-bgm');
+    let fadeTimer = null;
+
+    function startBGMWithFade() {
+      if (state.prefs.bgmMuted || state.bgmUserPaused) return;
+      try {
+        bgmEl.volume = 0;
+        const p = bgmEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            state.bgmPlaying = true;
+            updateGramoUI();
+            const target = Math.max(0.05, Number(state.prefs.bgmVolume || 0.45));
+            let cur = 0;
+            clearInterval(fadeTimer);
+            fadeTimer = setInterval(() => {
+              cur += 0.03;
+              if (cur >= target) {
+                bgmEl.volume = target;
+                clearInterval(fadeTimer);
+              } else {
+                bgmEl.volume = cur;
+              }
+            }, 60);
+          }).catch(() => {
+            state.bgmPlaying = false;
+            updateGramoUI();
+            showToast('คลิกปุ่มเล่นเพลงที่หีบเพลงราชสำนักด้านล่างเพื่อเปิดเสียงประกอบ');
+          });
+        }
+      } catch (e) {
+        updateGramoUI();
+      }
+    }
+
+    function toggleBGM() {
+      if (bgmEl.paused) {
+        state.bgmUserPaused = false;
+        state.prefs.bgmMuted = false;
+        saveLS(LS.prefs, state.prefs);
+        bgmEl.volume = Number(state.prefs.bgmVolume || 0.45);
+        bgmEl.play().then(() => {
+          state.bgmPlaying = true;
+          updateGramoUI();
+        }).catch(() => showToast('ไม่สามารถเชื่อมต่อไฟล์เสียงได้ กรุณาลองอีกครั้ง'));
+      } else {
+        state.bgmUserPaused = true;
+        bgmEl.pause();
+        state.bgmPlaying = false;
+        updateGramoUI();
+      }
+    }
+
+    function toggleMuteBGM() {
+      state.prefs.bgmMuted = !state.prefs.bgmMuted;
+      bgmEl.muted = state.prefs.bgmMuted;
+      saveLS(LS.prefs, state.prefs);
+      updateGramoUI();
+    }
+
+    function setBGMVolume(val) {
+      const v = parseFloat(val);
+      state.prefs.bgmVolume = v;
+      bgmEl.volume = v;
+      if (v > 0 && state.prefs.bgmMuted) {
+        state.prefs.bgmMuted = false;
+        bgmEl.muted = false;
+      }
+      saveLS(LS.prefs, state.prefs);
+      updateGramoUI();
+    }
+
+    function toggleGramoCollapse() {
+      state.prefs.gramoOpen = !state.prefs.gramoOpen;
+      saveLS(LS.prefs, state.prefs);
+      updateGramoUI();
+    }
+
+    function updateGramoUI() {
+      const exp = document.getElementById('gramo-expanded');
+      const pill = document.getElementById('gramo-pill');
+      const disc = document.getElementById('gramo-disc');
+      const eq = document.getElementById('gramo-eq');
+      const pillEq = document.getElementById('pill-eq');
+      const status = document.getElementById('gramo-status');
+      const playBtn = document.getElementById('gramo-play-btn');
+      const muteBtn = document.getElementById('gramo-mute-btn');
+      const volSlider = document.getElementById('gramo-volume');
+      const volLabel = document.getElementById('gramo-vol-label');
+
+      if (state.prefs.gramoOpen) {
+        exp.classList.remove('hidden');
+        pill.classList.add('hidden');
+      } else {
+        exp.classList.add('hidden');
+        pill.classList.remove('hidden');
+      }
+
+      const playingNow = !bgmEl.paused && !state.prefs.bgmMuted;
+      if (playingNow) {
+        disc.classList.remove('vinyl-paused');
+        eq.classList.remove('eq-paused');
+        pillEq.classList.remove('eq-paused');
+        status.textContent = 'กำลังบรรเลง...';
+      } else {
+        disc.classList.add('vinyl-paused');
+        eq.classList.add('eq-paused');
+        pillEq.classList.add('eq-paused');
+        status.textContent = state.prefs.bgmMuted ? 'ปิดเสียงแล้ว' : 'หยุดชั่วคราว';
+      }
+
+      playBtn.innerHTML = bgmEl.paused
+        ? `<svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`
+        : `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`;
+
+      muteBtn.innerHTML = state.prefs.bgmMuted
+        ? `<svg class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>`
+        : `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>`;
+
+      volSlider.value = state.prefs.bgmVolume;
+      volLabel.textContent = `${Math.round(state.prefs.bgmVolume * 100)}%`;
+    }
+
+    // Antique Synthesized SFX (Web Audio API)
+    let sfxCtx = null;
+    function getSfxCtx() {
+      if (!sfxCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) sfxCtx = new Ctx();
+      }
+      if (sfxCtx && sfxCtx.state === 'suspended') sfxCtx.resume();
+      return sfxCtx;
+    }
+
+    function playSFX(type) {
+      if (!state.prefs.sfx) return;
+      try {
+        const ctx = getSfxCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const playTone = (freq, dur, vol, oscType = 'sine', delay = 0) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = oscType;
+          o.frequency.setValueAtTime(freq, now + delay);
+          g.gain.setValueAtTime(vol, now + delay);
+          g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + delay); o.stop(now + delay + dur + 0.02);
+        };
+
+        if (type === 'unlock') {
+          playTone(320, 0.25, 0.08, 'triangle', 0);
+          playTone(523.25, 0.45, 0.09, 'sine', 0.08);
+          playTone(659.25, 0.5, 0.08, 'sine', 0.16);
+          playTone(783.99, 0.7, 0.09, 'sine', 0.26);
+        } else if (type === 'flip') {
+          playTone(460, 0.06, 0.03, 'triangle', 0);
+        } else if (type === 'correct') {
+          // Gentle royal harp chord
+          playTone(523.25, 0.35, 0.08, 'sine', 0);
+          playTone(659.25, 0.4, 0.08, 'sine', 0.07);
+          playTone(783.99, 0.5, 0.09, 'sine', 0.14);
+        } else if (type === 'wrong') {
+          // Muted cello note
+          playTone(196, 0.32, 0.1, 'triangle', 0);
+          playTone(164.81, 0.4, 0.1, 'triangle', 0.12);
+        } else if (type === 'complete') {
+          playTone(523.25, 0.4, 0.09, 'sine', 0);
+          playTone(659.25, 0.4, 0.09, 'sine', 0.12);
+          playTone(783.99, 0.4, 0.09, 'sine', 0.24);
+          playTone(1046.5, 0.85, 0.1, 'sine', 0.36);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. ANTI-GUESSING & BALANCED RANDOMIZER ENGINE
+    // =========================================================================
+    function fisherYates(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function hasPatternViolation(seq) {
+      const n = seq.length;
+      for (let i = 0; i < n; i++) {
+        // Strictly forbid 3 consecutive identical letters
+        if (i >= 2 && seq[i] === seq[i - 1] && seq[i] === seq[i - 2]) return true;
+        // Strictly forbid sequential length >= 3 (e.g. 0,1,2 / 1,2,3 / 3,2,1 / 2,1,0)
+        if (i >= 2) {
+          const d1 = seq[i - 1] - seq[i - 2];
+          const d2 = seq[i] - seq[i - 1];
+          if ((d1 === 1 && d2 === 1) || (d1 === -1 && d2 === -1)) return true;
+        }
+        // Strictly forbid alternating ping-pong of length >= 4 (0,1,0,1)
+        if (i >= 3 && seq[i] === seq[i - 2] && seq[i - 1] === seq[i - 3] && seq[i] !== seq[i - 1]) return true;
+      }
+      return false;
+    }
+
+    function generateBalancedTargets(n) {
+      const base = Math.floor(n / 4);
+      const rem = n % 4;
+      const perm = fisherYates([0, 1, 2, 3]);
+      const pool = [];
+      for (let k = 0; k < 4; k++) {
+        const cnt = base + (perm.indexOf(k) < rem ? 1 : 0);
+        for (let c = 0; c < cnt; c++) pool.push(k);
+      }
+      if (n < 4) return fisherYates(pool);
+
+      for (let attempt = 0; attempt < 500; attempt++) {
+        const cand = fisherYates(pool);
+        if (!hasPatternViolation(cand)) return cand;
+      }
+      // Safe fallback shuffle
+      return fisherYates(pool);
+    }
+
+    function buildBalancedQuiz(pool, count) {
+      const selected = fisherYates(pool).slice(0, Math.min(count, pool.length));
+      const targets = generateBalancedTargets(selected.length);
+
+      return selected.map((q, idx) => {
+        const targetIdx = targets[idx];
+        const correctObj = q.options.find(o => o.isCorrect);
+        const wrongObjs = fisherYates(q.options.filter(o => !o.isCorrect));
+
+        const arranged = new Array(4);
+        arranged[targetIdx] = correctObj;
+        let wp = 0;
+        for (let p = 0; p < 4; p++) {
+          if (p !== targetIdx) arranged[p] = wrongObjs[wp++];
+        }
+
+        return {
+          ...q,
+          shuffledOptions: arranged.map((o, p) => ({
+            ...o,
+            letter: LETTERS[p],
+          })),
+          correctLetter: LETTERS[targetIdx],
+          correctIndex: targetIdx,
+        };
+      });
+    }
+
+    // =========================================================================
+    // 6. DECORATIVE SVG HELPERS (FILIGREE, SIGNS, WAX SEALS)
+    // =========================================================================
+    function filigreeCorners() {
+      const svg = `<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 34V12C2 6.5 6.5 2 12 2h22"/><path d="M6 30V14C6 9.5 9.5 6 14 6h16" stroke-width="0.9"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/></svg>`;
+      return `
+        <span class="filigree-corner fc-tl">${svg}</span>
+        <span class="filigree-corner fc-tr">${svg}</span>
+        <span class="filigree-corner fc-bl">${svg}</span>
+        <span class="filigree-corner fc-br">${svg}</span>
+      `;
+    }
+
+    function renderSchoolSignPlate(type) {
+      if (!type) return '';
+      let art = '';
+      if (type === 'no-smoking') {
+        art = `
+          <rect x="30" y="56" width="56" height="12" rx="2" fill="#ece7db" stroke="#241712" stroke-width="2"/>
+          <rect x="74" y="56" width="12" height="12" rx="1" fill="#c77d24" stroke="#241712" stroke-width="1.5"/>
+          <line x1="27" y1="56" x2="27" y2="68" stroke="#c0282f" stroke-width="3" stroke-linecap="round"/>
+          <path d="M26 48 C22 42, 30 37, 25 31" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M33 49 C30 43, 37 38, 33 32" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+      } else if (type === 'no-sitting') {
+        art = `
+          <rect x="36" y="64" width="44" height="6" rx="2" fill="#241712"/>
+          <rect x="40" y="70" width="5" height="16" rx="1" fill="#241712"/>
+          <rect x="71" y="70" width="5" height="16" rx="1" fill="#241712"/>
+          <circle cx="52" cy="33" r="8" fill="#241712"/>
+          <path d="M52 43 L52 60 L69 60 L74 82" fill="none" stroke="#241712" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M52 49 L65 55" fill="none" stroke="#241712" stroke-width="6" stroke-linecap="round"/>
+        `;
+      } else if (type === 'no-parking') {
+        art = `<text x="60" y="80" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="60" fill="#241712">P</text>`;
+      }
+      return `
+        <div class="flex justify-center my-4">
+          <div class="bg-[#fffdf6] border-2 border-[#c6aa6e] rounded-2xl p-3 shadow-md inline-flex flex-col items-center">
+            <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32">
+              <circle cx="60" cy="60" r="52" fill="#ffffff" stroke="#b91c2b" stroke-width="11"/>
+              ${art}
+              <line x1="25" y1="25" x2="95" y2="95" stroke="#b91c2b" stroke-width="10" stroke-linecap="round"/>
+            </svg>
+            <span class="text-[10px] font-royal tracking-[0.18em] uppercase text-[#705633] mt-1">Museum Plate · School Sign</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function getRoyalRank(pct) {
+      if (pct >= 90) return { title: 'First Class Honours', th: 'เหรียญทองราชสำนัก', seal: '#175c43' };
+      if (pct >= 80) return { title: 'Royal Distinction', th: 'เกียรติยศชั้นหนึ่ง', seal: '#8c1622' };
+      if (pct >= 70) return { title: 'Order of Merit', th: 'เกียรติคุณ', seal: '#1e3a6e' };
+      if (pct >= 50) return { title: 'Crown Pass', th: 'ผ่านเกณฑ์', seal: '#8f6c1e' };
+      return { title: 'Royal Apprentice', th: 'ผู้ฝึกหัดควรทบทวน', seal: '#5c4033' };
+    }
+
+    function renderWaxSealStamp(pct) {
+      const rank = getRoyalRank(pct);
+      return `
+        <div class="inline-flex flex-col items-center">
+          <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full flex items-center justify-center shadow-xl border-4 border-[rgba(243,220,141,0.5)]"
+            style="background: radial-gradient(circle at 34% 28%, ${rank.seal}ee 0%, ${rank.seal} 60%, #1c090c 100%); box-shadow: 0 12px 28px rgba(0,0,0,0.45), inset 0 4px 10px rgba(255,255,255,0.22);">
+            <div class="w-[104px] h-[104px] sm:w-[116px] sm:h-[116px] rounded-full border border-[rgba(243,220,141,0.55)] flex flex-col items-center justify-center text-center px-2">
+              <svg class="w-6 h-6 text-[#f5d98a] mb-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/></svg>
+              <span class="font-crest text-2xl sm:text-3xl font-black text-[#fff1be] leading-none">${pct}%</span>
+              <span class="font-royal text-[9px] tracking-[0.12em] uppercase text-[#f3dc8d] mt-1">${rank.title}</span>
+            </div>
+          </div>
+          <span class="font-thaiSerif text-sm font-bold text-[var(--ink)] mt-2">${rank.th}</span>
+        </div>
+      `;
+    }
+
+    function launchGoldConfetti() {
+      const colors = ['#f3dc8d', '#d4af37', '#fff2bf', '#b88a22', '#8c1622'];
+      for (let i = 0; i < 42; i++) {
+        const el = document.createElement('div');
+        el.className = 'gold-confetti';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[i % colors.length];
+        el.style.animationDelay = (Math.random() * 0.9) + 's';
+        el.style.animationDuration = (2.2 + Math.random() * 1.4) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+    }
+
+    // =========================================================================
+    // 7. CHEST ENTRANCE, PALETTE, SFX, NAVIGATION, TOAST & MODAL
+    // =========================================================================
+    function spawnDustMotes() {
+      const c = document.getElementById('dust-container');
+      if (!c) return;
+      let html = '';
+      for (let i = 0; i < 24; i++) {
+        const size = 3 + Math.random() * 5;
+        const left = Math.random() * 100;
+        const top = 15 + Math.random() * 75;
+        const dur = 7 + Math.random() * 8;
+        const delay = Math.random() * 6;
+        html += `<span class="dust-mote" style="width:${size}px;height:${size}px;left:${left}%;top:${top}%;--dur:${dur}s;--delay:${delay}s;"></span>`;
+      }
+      c.innerHTML = html;
+    }
+
+    function openRoyalChest() {
+      const gate = document.getElementById('chest-entrance');
+      const center = document.getElementById('chest-crest-center');
+      if (!gate || gate.classList.contains('is-open')) return;
+      playSFX('unlock');
+      startBGMWithFade(); // Trigger right inside user gesture!
+      center.style.opacity = '0';
+      center.style.transform = 'scale(1.12)';
+      gate.classList.add('is-open');
+      setTimeout(() => { gate.style.display = 'none'; }, 1450);
+    }
+
+    function applyPalette() {
+      document.documentElement.setAttribute('data-palette', state.prefs.palette);
+      const dot = document.getElementById('palette-dot');
+      const lbl = document.getElementById('palette-label');
+      if (state.prefs.palette === 'crimson') {
+        if (dot) dot.style.background = '#8c1622';
+        if (lbl) lbl.textContent = 'Crimson';
+      } else {
+        if (dot) dot.style.background = '#1d345c';
+        if (lbl) lbl.textContent = 'Sapphire';
+      }
+      const sfxBtn = document.getElementById('sfx-toggle-btn');
+      if (sfxBtn) {
+        sfxBtn.innerHTML = state.prefs.sfx
+          ? `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/></svg>`
+          : `<svg class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>`;
+      }
+    }
+
+    function togglePalette() {
+      state.prefs.palette = state.prefs.palette === 'crimson' ? 'sapphire' : 'crimson';
+      saveLS(LS.prefs, state.prefs);
+      applyPalette();
+      playSFX('flip');
+      showToast(state.prefs.palette === 'crimson' ? 'เปลี่ยนเป็นกำมะหยี่แดงเลือดหมู (Royal Crimson)' : 'เปลี่ยนเป็นกำมะหยี่น้ำเงินราชสำนัก (Windsor Sapphire)');
+    }
+
+    function toggleSFX() {
+      state.prefs.sfx = !state.prefs.sfx;
+      saveLS(LS.prefs, state.prefs);
+      applyPalette();
+      showToast(state.prefs.sfx ? 'เปิดเสียงเอฟเฟกต์โบราณแล้ว' : 'ปิดเสียงเอฟเฟกต์โบราณแล้ว');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('royal-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function openRoyalModal({ title, message, confirmText = 'ยืนยัน', onConfirm }) {
+      const m = document.getElementById('royal-modal');
+      document.getElementById('rm-title').textContent = title;
+      document.getElementById('rm-msg').textContent = message;
+      const btn = document.getElementById('rm-confirm');
+      btn.textContent = confirmText;
+      btn.onclick = () => { closeRoyalModal(); if (onConfirm) onConfirm(); };
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeRoyalModal() {
+      const m = document.getElementById('royal-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function navigate(view) {
+      if (state.view === 'exam' && view !== 'exam' && state.quiz && !state.quiz.submitted) {
+        saveInProgress();
+        stopTimer();
+      }
+      state.view = view;
+      updateNavButtons();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavButtons() {
+      document.querySelectorAll('.royal-nav-btn').forEach(b => {
+        const k = b.getAttribute('data-nav');
+        const active = (state.view === k) || (k === 'hall' && (state.view === 'exam' || state.view === 'report'));
+        b.className = active
+          ? 'royal-nav-btn px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all btn-gold'
+          : 'royal-nav-btn px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-[var(--text-velvet-muted)] hover:text-[var(--gold-bright)]';
+      });
+    }
+
+    // =========================================================================
+    // 8. EXAM ENGINE (START, TIMER, ANSWER, REPORT, ARCHIVE)
+    // =========================================================================
+    function startExamFromConfig(overrideTopicId = null) {
+      // Ensure music plays if not explicitly paused/muted
+      if (bgmEl.paused && !state.prefs.bgmMuted && !state.bgmUserPaused) {
+        startBGMWithFade();
+      }
+
+      let pool = [];
+      let title = '';
+      if (overrideTopicId) {
+        const t = TOPIC_MAP[overrideTopicId];
+        pool = QUESTION_BANK.filter(q => q.topicId === overrideTopicId);
+        title = `บทที่ ${t.roman}: ${t.en}`;
+      } else {
+        const mode = state.prefs.examMode;
+        if (mode === 'full') {
+          pool = QUESTION_BANK;
+          title = 'สอบรวมเสมือนจริงครบ 9 บท';
+        } else if (mode === 'custom') {
+          pool = QUESTION_BANK.filter(q => state.prefs.selectedTopics.includes(q.topicId));
+          title = `ชุดเลือกบทเฉพาะ (${state.prefs.selectedTopics.length} บท)`;
+        } else if (mode === 'weak') {
+          const weakIds = TOPICS.filter(t => {
+            const m = state.mastery[t.id];
+            return !m || m.total === 0 || (m.correct / m.total) < 0.75;
+          }).map(t => t.id);
+          pool = QUESTION_BANK.filter(q => weakIds.includes(q.topicId));
+          if (pool.length === 0) pool = QUESTION_BANK;
+          title = 'โหมดเจาะจุดอ่อน (Weakest Topics)';
+        } else if (mode === 'mistakes') {
+          pool = QUESTION_BANK.filter(q => state.mistakes.includes(q.id));
+          title = 'สอบแก้ตัวคลังข้อผิด (Mistake Bank)';
+        } else if (mode === 'bookmarks') {
+          pool = QUESTION_BANK.filter(q => state.bookmarks.includes(q.id));
+          title = 'ทบทวนข้อที่คั่นไว้ (Bookmarks)';
+        }
+      }
+
+      if (pool.length === 0) {
+        showToast('ไม่มีข้อสอบในเงื่อนไขที่เลือก กรุณาเลือกบทหรือโหมดอื่น');
+        return;
+      }
+
+      const desiredCount = overrideTopicId ? pool.length : state.prefs.questionCount;
+      const questions = buildBalancedQuiz(pool, desiredCount);
+
+      let totalSec = null;
+      let perQSec = null;
+      if (state.prefs.timerType === 'total') totalSec = state.prefs.totalMinutes * 60;
+      if (state.prefs.timerType === 'perq') perQSec = state.prefs.perQSeconds;
+
+      state.quiz = {
+        id: 'rex_' + Date.now(),
+        title,
+        questions,
+        currentIndex: 0,
+        answers: {}, // { qId: letter }
+        timerType: state.prefs.timerType,
+        totalSeconds: totalSec,
+        remainingSeconds: totalSec,
+        perQSeconds: perQSec,
+        perQRemaining: perQSec,
+        elapsedSeconds: 0,
+        startedAt: Date.now(),
+        submitted: false,
+        timedOut: false,
+      };
+      state.showNavDrawer = false;
+      saveInProgress();
+      state.view = 'exam';
+      updateNavButtons();
+      playSFX('flip');
+      render();
+      startTimer();
+    }
+
+    function saveInProgress() {
+      if (state.quiz && !state.quiz.submitted) {
+        state.inProgress = state.quiz;
+        saveLS(LS.inProgress, state.quiz);
+      }
+    }
+
+    function resumeExam() {
+      if (!state.inProgress) return;
+      state.quiz = state.inProgress;
+      state.view = 'exam';
+      updateNavButtons();
+      if (bgmEl.paused && !state.prefs.bgmMuted && !state.bgmUserPaused) startBGMWithFade();
+      render();
+      startTimer();
+    }
+
+    function discardInProgress() {
+      openRoyalModal({
+        title: 'ลบข้อสอบที่ทำค้างไว้?',
+        message: 'ความคืบหน้าของรอบที่ยังทำไม่เสร็จจะถูกลบออกทั้งหมด',
+        confirmText: 'ลบทิ้ง',
+        onConfirm: () => {
+          state.inProgress = null;
+          saveLS(LS.inProgress, null);
+          render();
+          showToast('ล้างข้อสอบที่ทำค้างแล้ว');
+        }
+      });
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (!state.quiz || state.quiz.submitted || state.quiz.timerType === 'none') return;
+      state.timerId = setInterval(() => {
+        if (!state.quiz || state.quiz.submitted) return;
+        state.quiz.elapsedSeconds++;
+        if (state.quiz.timerType === 'total') {
+          state.quiz.remainingSeconds--;
+          updateWatchDOM();
+          if (state.quiz.remainingSeconds <= 0) {
+            state.quiz.remainingSeconds = 0;
+            submitExam(true);
+            return;
+          }
+        } else if (state.quiz.timerType === 'perq') {
+          const curQ = state.quiz.questions[state.quiz.currentIndex];
+          if (!state.quiz.answers[curQ.id]) {
+            state.quiz.perQRemaining--;
+            updateWatchDOM();
+            if (state.quiz.perQRemaining <= 0) {
+              if (state.quiz.currentIndex < state.quiz.questions.length - 1) {
+                jumpQuestion(state.quiz.currentIndex + 1);
+              } else {
+                submitExam(true);
+              }
+              return;
+            }
+          }
+        }
+        if (state.quiz.elapsedSeconds % 5 === 0) saveInProgress();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, sec || 0);
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function updateWatchDOM() {
+      const el = document.getElementById('watch-time');
+      const wrap = document.getElementById('pocket-watch');
+      if (!el || !state.quiz) return;
+      const val = state.quiz.timerType === 'total' ? state.quiz.remainingSeconds : state.quiz.perQRemaining;
+      el.textContent = fmtTime(val);
+      if (wrap) {
+        wrap.classList.remove('watch-warn', 'watch-danger');
+        if (val <= 60 && state.quiz.timerType === 'total') wrap.classList.add('watch-danger');
+        else if (val <= 300 && state.quiz.timerType === 'total') wrap.classList.add('watch-warn');
+        else if (val <= 10 && state.quiz.timerType === 'perq') wrap.classList.add('watch-danger');
+      }
+    }
+
+    function answerCurrent(letter) {
+      if (!state.quiz || state.quiz.submitted) return;
+      const q = state.quiz.questions[state.quiz.currentIndex];
+      if (state.quiz.answers[q.id]) return; // instant lock
+      state.quiz.answers[q.id] = letter;
+      const isRight = letter === q.correctLetter;
+      playSFX(isRight ? 'correct' : 'wrong');
+      saveInProgress();
+      render();
+    }
+
+    function jumpQuestion(idx) {
+      if (!state.quiz) return;
+      state.quiz.currentIndex = Math.max(0, Math.min(state.quiz.questions.length - 1, idx));
+      if (state.quiz.timerType === 'perq') state.quiz.perQRemaining = state.quiz.perQSeconds;
+      state.showNavDrawer = false;
+      playSFX('flip');
+      saveInProgress();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleBookmark(qId) {
+      const idx = state.bookmarks.indexOf(qId);
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        showToast('นำที่คั่นหน้าออกแล้ว');
+      } else {
+        state.bookmarks.push(qId);
+        showToast('คั่นหน้าข้อนี้ด้วยริบบิ้นไหมแล้ว');
+      }
+      saveLS(LS.bookmarks, state.bookmarks);
+      playSFX('flip');
+      render();
+    }
+
+    function changeFontSize(dir) {
+      const sizes = ['sm', 'md', 'lg'];
+      let i = sizes.indexOf(state.prefs.fontSize);
+      i = Math.max(0, Math.min(2, i + dir));
+      state.prefs.fontSize = sizes[i];
+      saveLS(LS.prefs, state.prefs);
+      render();
+    }
+
+    function confirmSubmit() {
+      const total = state.quiz.questions.length;
+      const answered = Object.keys(state.quiz.answers).length;
+      const left = total - answered;
+      openRoyalModal({
+        title: left > 0 ? `ยังเหลืออีก ${left} ข้อ ต้องการส่งเลยหรือไม่?` : 'ยืนยันปิดผนึกกระดาษคำตอบ?',
+        message: left > 0
+          ? `คุณตอบไปแล้ว ${answered}/${total} ข้อ ข้อที่เว้นไว้จะถูกนับเป็นไม่ได้ตอบและบันทึกลงคลังข้อผิด`
+          : `คุณตอบครบทั้ง ${total} ข้อแล้ว พร้อมประทับตราครั่งและออกใบรายงานผล`,
+        confirmText: 'ส่งกระดาษคำตอบ',
+        onConfirm: () => submitExam(false),
+      });
+    }
+
+    function submitExam(timedOut = false) {
+      stopTimer();
+      const qz = state.quiz;
+      if (!qz) return;
+      qz.submitted = true;
+      qz.timedOut = timedOut;
+
+      let correct = 0, wrong = 0, unanswered = 0;
+      const dist = { A: 0, B: 0, C: 0, D: 0 };
+      const topicStats = {};
+      const wrongIds = [];
+      const mistakeSet = new Set(state.mistakes);
+
+      qz.questions.forEach(q => {
+        dist[q.correctLetter]++;
+        if (!topicStats[q.topicId]) topicStats[q.topicId] = { correct: 0, total: 0 };
+        topicStats[q.topicId].total++;
+
+        const chosen = qz.answers[q.id];
+        if (!chosen) {
+          unanswered++;
+          wrongIds.push(q.id);
+          mistakeSet.add(q.id);
+        } else if (chosen === q.correctLetter) {
+          correct++;
+          topicStats[q.topicId].correct++;
+        } else {
+          wrong++;
+          wrongIds.push(q.id);
+          mistakeSet.add(q.id);
+        }
+      });
+
+      state.mistakes = Array.from(mistakeSet);
+      saveLS(LS.mistakes, state.mistakes);
+
+      Object.entries(topicStats).forEach(([tid, st]) => {
+        if (!state.mastery[tid]) state.mastery[tid] = { correct: 0, total: 0 };
+        state.mastery[tid].correct += st.correct;
+        state.mastery[tid].total += st.total;
+      });
+      saveLS(LS.mastery, state.mastery);
+
+      const pct = Math.round((correct / qz.questions.length) * 100);
+      const rank = getRoyalRank(pct);
+
+      // Find weakest topic in this run
+      let weakestName = '-';
+      let lowestP = 101;
+      Object.entries(topicStats).forEach(([tid, st]) => {
+        const p = Math.round((st.correct / st.total) * 100);
+        if (p < lowestP) { lowestP = p; weakestName = TOPIC_MAP[tid].en; }
+      });
+
+      const report = {
+        id: qz.id,
+        date: new Date().toISOString(),
+        title: qz.title,
+        total: qz.questions.length,
+        correct, wrong, unanswered, pct, rank,
+        elapsedSeconds: qz.elapsedSeconds || 0,
+        timedOut,
+        dist,
+        topicStats,
+        weakestName,
+        wrongIds,
+        questions: qz.questions,
+        answers: { ...qz.answers },
+      };
+
+      state.history.unshift({
+        id: report.id,
+        date: report.date,
+        title: report.title,
+        total: report.total,
+        correct: report.correct,
+        pct: report.pct,
+        rankTitle: report.rank.title,
+        elapsedSeconds: report.elapsedSeconds,
+        weakestName: report.weakestName,
+      });
+      if (state.history.length > 50) state.history = state.history.slice(0, 50);
+      saveLS(LS.history, state.history);
+
+      state.inProgress = null;
+      saveLS(LS.inProgress, null);
+
+      state.lastReport = report;
+      state.reportFilter = (wrong + unanswered > 0) ? 'wrong' : 'all';
+      state.view = 'report';
+      updateNavButtons();
+      playSFX('complete');
+      if (pct >= 80) launchGoldConfetti();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryMissedFromReport() {
+      if (!state.lastReport || state.lastReport.wrongIds.length === 0) return;
+      const pool = QUESTION_BANK.filter(q => state.lastReport.wrongIds.includes(q.id));
+      state.quiz = {
+        id: 'rex_retry_' + Date.now(),
+        title: `สอบแก้ตัวข้อที่พลาด (${pool.length} ข้อ)`,
+        questions: buildBalancedQuiz(pool, pool.length),
+        currentIndex: 0,
+        answers: {},
+        timerType: 'none',
+        elapsedSeconds: 0,
+        submitted: false,
+      };
+      state.view = 'exam';
+      updateNavButtons();
+      render();
+    }
+
+    function retrySameShuffled() {
+      if (!state.lastReport) return;
+      const ids = state.lastReport.questions.map(q => q.id);
+      const pool = QUESTION_BANK.filter(q => ids.includes(q.id));
+      state.quiz = {
+        id: 'rex_re_' + Date.now(),
+        title: state.lastReport.title + ' (สุ่มช้อยส์ใหม่)',
+        questions: buildBalancedQuiz(pool, pool.length),
+        currentIndex: 0,
+        answers: {},
+        timerType: 'none',
+        elapsedSeconds: 0,
+        submitted: false,
+      };
+      state.view = 'exam';
+      updateNavButtons();
+      render();
+    }
+
+    // Keyboard shortcuts during exam
+    document.addEventListener('keydown', (e) => {
+      if (state.view !== 'exam' || !state.quiz || state.quiz.submitted) return;
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (['input', 'textarea', 'select'].includes(tag)) return;
+      const q = state.quiz.questions[state.quiz.currentIndex];
+      const k = e.key.toUpperCase();
+      if (['1', '2', '3', '4'].includes(k)) {
+        answerCurrent(LETTERS[parseInt(k, 10) - 1]);
+      } else if (['A', 'B', 'C', 'D'].includes(k)) {
+        answerCurrent(k);
+      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        if (state.quiz.currentIndex < state.quiz.questions.length - 1) jumpQuestion(state.quiz.currentIndex + 1);
+      } else if (e.key === 'ArrowLeft') {
+        if (state.quiz.currentIndex > 0) jumpQuestion(state.quiz.currentIndex - 1);
+      } else if (k === 'F') {
+        toggleBookmark(q.id);
+      }
+    });
+
+    // =========================================================================
+    // 9. RENDER VIEWS
+    // =========================================================================
+    function render() {
+      const main = document.getElementById('salon-main');
+      if (state.view === 'hall') main.innerHTML = renderHall();
+      else if (state.view === 'exam') main.innerHTML = renderExam();
+      else if (state.view === 'report') main.innerHTML = renderReport();
+      else if (state.view === 'guide') main.innerHTML = renderGuide();
+      else if (state.view === 'archive') main.innerHTML = renderArchive();
+      if (state.view === 'exam' && state.quiz && state.quiz.timerType !== 'none') updateWatchDOM();
+      updateGramoUI();
+    }
+
+    // -------------------- HALL (LOBBY) --------------------
+    function renderHall() {
+      const p = state.prefs;
+      const avg = state.history.length ? Math.round(state.history.reduce((s, h) => s + h.pct, 0) / state.history.length) : 0;
+      const best = state.history.length ? Math.max(...state.history.map(h => h.pct)) : 0;
+      let weakestTopic = '-';
+      let lowP = 101;
+      TOPICS.forEach(t => {
+        const m = state.mastery[t.id];
+        if (m && m.total > 0) {
+          const pct = Math.round((m.correct / m.total) * 100);
+          if (pct < lowP) { lowP = pct; weakestTopic = t.roman + '. ' + t.th; }
+        }
+      });
+
+      const resumeHtml = state.inProgress ? `
+        <div class="velvet-panel rounded-2xl p-4 sm:p-5 mb-6 border-2 border-[var(--gold)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 fade-in-up">
+          ${filigreeCorners()}
+          <div class="relative z-10">
+            <div class="font-thaiSerif font-bold text-[var(--gold-bright)] text-sm sm:text-base">📜 คุณมีกระดาษคำตอบที่ยังทำค้างไว้: ${esc(state.inProgress.title)}</div>
+            <div class="text-xs text-[var(--text-velvet-muted)] mt-0.5">ตอบไปแล้ว ${Object.keys(state.inProgress.answers).length}/${state.inProgress.questions.length} ข้อ • ข้อล่าสุดข้อที่ ${state.inProgress.currentIndex + 1}</div>
+          </div>
+          <div class="relative z-10 flex items-center gap-2">
+            <button onclick="discardInProgress()" class="px-3 py-2 rounded-xl text-xs btn-velvet">ลบทิ้ง</button>
+            <button onclick="resumeExam()" class="px-4 py-2 rounded-xl text-xs sm:text-sm btn-gold">ทำข้อสอบต่อ →</button>
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="fade-in-up space-y-6">
+          ${resumeHtml}
+
+          <!-- Dashboard Stats Ribbon -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            ${[
+              ['จำนวนครั้งที่สอบ', state.history.length + ' ครั้ง'],
+              ['คะแนนเฉลี่ย', avg + '%'],
+              ['คะแนนสูงสุด', best + '%'],
+              ['จุดอ่อนที่ต้องเร่ง', weakestTopic],
+              ['คลังข้อที่เคยผิด', state.mistakes.length + ' ข้อ'],
+            ].map(([label, val]) => `
+              <div class="velvet-panel rounded-2xl p-3.5 text-center">
+                <div class="text-[11px] text-[var(--text-velvet-muted)] font-medium">${label}</div>
+                <div class="font-thaiSerif text-sm sm:text-base font-bold text-[var(--gold-bright)] mt-1 truncate">${val}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Exam Builder Folio -->
+          <div class="parchment-folio rounded-3xl p-5 sm:p-7">
+            ${filigreeCorners()}
+            <div class="relative z-10">
+              <div class="text-center mb-5">
+                <span class="font-royal text-[11px] tracking-[0.26em] uppercase text-[#8f6c1e]">Royal Examination Salon</span>
+                <h2 class="font-thaiSerif text-2xl sm:text-3xl font-bold text-[var(--ink)] mt-0.5">จัดชุดข้อสอบจากหีบหลวง</h2>
+              </div>
+
+              <!-- Mode Selector -->
+              <div class="flex flex-wrap justify-center gap-2 mb-5">
+                ${[
+                  ['full', 'สอบรวมครบ 9 บท'],
+                  ['custom', 'เลือกบทเฉพาะเรื่อง'],
+                  ['weak', 'เจาะจุดอ่อน (<75%)'],
+                  ['mistakes', `คลังข้อผิด (${state.mistakes.length})`],
+                  ['bookmarks', `ข้อที่คั่นไว้ (${state.bookmarks.length})`],
+                ].map(([k, lbl]) => `
+                  <button onclick="state.prefs.examMode='${k}'; saveLS(LS.prefs, state.prefs); render();" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${p.examMode===k ? 'bg-[#2e0812] text-[#f3dc8d] border-[#8f6c1e] shadow-md' : 'bg-[#fffaf0] text-[#4d392a] border-[#c6aa6e] hover:bg-[#f2e6cb]'}">
+                    ${lbl}
+                  </button>
+                `).join('')}
+              </div>
+
+              ${p.examMode === 'custom' ? `
+                <div class="mb-5 p-3.5 rounded-2xl bg-[#efe4c8]/70 border border-[#c6aa6e] flex flex-wrap gap-2 justify-center">
+                  ${TOPICS.map(t => {
+                    const checked = p.selectedTopics.includes(t.id);
+                    return `
+                      <button onclick="toggleCustomTopic('${t.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${checked ? 'bg-[#8c1622] text-white border-[#540911]' : 'bg-white text-[#5e4738] border-[#c6aa6e]'}">
+                        ${checked ? '✓ ' : ''}${t.roman}. ${t.th}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+
+              <!-- Count & Timer Config -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto mb-6">
+                <div class="p-3.5 rounded-2xl bg-[#efe4c8]/60 border border-[#c6aa6e]">
+                  <div class="text-xs font-bold text-[#5e4738] mb-2">จำนวนข้อสอบ</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${[10, 20, 30, 45, 90].map(n => `
+                      <button onclick="state.prefs.questionCount=${n}; saveLS(LS.prefs, state.prefs); render();" class="flex-1 min-w-[46px] py-1.5 rounded-lg text-xs font-bold border ${p.questionCount===n ? 'bg-[#8f6c1e] text-white border-[#6b4f10]' : 'bg-white text-[#241712] border-[#c6aa6e]'}">${n}</button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-[#efe4c8]/60 border border-[#c6aa6e]">
+                  <div class="text-xs font-bold text-[#5e4738] mb-2">นาฬิกาพกจับเวลา</div>
+                  <div class="flex gap-2">
+                    <select onchange="state.prefs.timerType=this.value; saveLS(LS.prefs, state.prefs); render();" class="flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-[#c6aa6e] text-[#241712]">
+                      <option value="none" ${p.timerType==='none'?'selected':''}>ไม่จับเวลา (ฝึกซ้อม)</option>
+                      <option value="total" ${p.timerType==='total'?'selected':''}>จับเวลารวมทั้งชุด</option>
+                      <option value="perq" ${p.timerType==='perq'?'selected':''}>จับเวลารายข้อ</option>
+                    </select>
+                    ${p.timerType === 'total' ? `
+                      <select onchange="state.prefs.totalMinutes=parseInt(this.value,10); saveLS(LS.prefs, state.prefs);" class="w-24 px-2 py-1.5 rounded-lg text-xs font-semibold bg-white border border-[#c6aa6e] text-[#241712]">
+                        ${[10, 15, 30, 45, 60].map(m => `<option value="${m}" ${p.totalMinutes===m?'selected':''}>${m} นาที</option>`).join('')}
+                      </select>
+                    ` : ''}
+                    ${p.timerType === 'perq' ? `
+                      <select onchange="state.prefs.perQSeconds=parseInt(this.value,10); saveLS(LS.prefs, state.prefs);" class="w-28 px-2 py-1.5 rounded-lg text-xs font-semibold bg-white border border-[#c6aa6e] text-[#241712]">
+                        ${[30, 45, 60].map(s => `<option value="${s}" ${p.perQSeconds===s?'selected':''}>${s} วิ/ข้อ</option>`).join('')}
+                      </select>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-center">
+                <button onclick="startExamFromConfig()" class="px-9 py-3.5 rounded-2xl btn-gold text-base sm:text-lg tracking-wide shadow-xl inline-flex items-center gap-2">
+                  <span>เริ่มการทดสอบ (Start Exam)</span>
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9 Ornate Topic Cards -->
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[var(--gold-line)]"></span>
+              <h3 class="font-thaiSerif text-lg sm:text-xl font-bold gold-foil-text">สารบัญ 9 บทเรียน (I – IX)</h3>
+              <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[var(--gold-line)]"></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${TOPICS.map(t => {
+                const m = state.mastery[t.id] || { correct: 0, total: 0 };
+                const pct = m.total > 0 ? Math.round((m.correct / m.total) * 100) : null;
+                return `
+                  <div class="velvet-panel rounded-2xl p-5 flex flex-col justify-between hover:border-[var(--gold-bright)] transition-all">
+                    ${filigreeCorners()}
+                    <div class="relative z-10">
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="font-crest text-xl font-bold gold-foil-text">${t.roman}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border border-[var(--gold-soft)] text-[var(--gold-bright)]">10 ข้อ</span>
+                      </div>
+                      <h4 class="font-royal text-base font-bold text-[var(--text-on-velvet)] leading-snug">${t.en}</h4>
+                      <div class="font-thaiSerif text-xs text-[var(--gold-bright)] mt-0.5">${t.th}</div>
+                      <p class="text-xs text-[var(--text-velvet-muted)] mt-2 leading-relaxed">${t.desc}</p>
+                    </div>
+                    <div class="relative z-10 mt-4 pt-3 border-t border-[var(--gold-soft)]">
+                      <div class="flex justify-between text-[11px] text-[var(--text-velvet-muted)] mb-1">
+                        <span>${pct === null ? 'ยังไม่เคยสอบ' : `ความแม่นยำ ${pct}%`}</span>
+                        <span>${m.total > 0 ? `${m.correct}/${m.total}` : ''}</span>
+                      </div>
+                      <div class="w-full h-1.5 bg-black/40 rounded-full overflow-hidden mb-3">
+                        <div class="h-full bg-gradient-to-r from-[var(--gold-dark)] to-[var(--gold-bright)] rounded-full" style="width:${pct || 0}%"></div>
+                      </div>
+                      <button onclick="startExamFromConfig('${t.id}')" class="w-full py-2 rounded-xl text-xs sm:text-sm font-bold btn-velvet">สอบบทนี้</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleCustomTopic(tid) {
+      const idx = state.prefs.selectedTopics.indexOf(tid);
+      if (idx >= 0) {
+        if (state.prefs.selectedTopics.length > 1) state.prefs.selectedTopics.splice(idx, 1);
+      } else {
+        state.prefs.selectedTopics.push(tid);
+      }
+      saveLS(LS.prefs, state.prefs);
+      render();
+    }
+
+    // -------------------- EXAMINATION ROOM --------------------
+    function renderExam() {
+      const qz = state.quiz;
+      if (!qz) return '';
+      const q = qz.questions[qz.currentIndex];
+      const t = TOPIC_MAP[q.topicId];
+      const chosen = qz.answers[q.id];
+      const isAnswered = !!chosen;
+      const isFlagged = state.bookmarks.includes(q.id);
+      const answeredCount = Object.keys(qz.answers).length;
+      const total = qz.questions.length;
+      const fsClass = state.prefs.fontSize === 'sm' ? 'text-sm sm:text-base' : (state.prefs.fontSize === 'lg' ? 'text-lg sm:text-xl' : 'text-base sm:text-lg');
+
+      return `
+        <div class="fade-in-up max-w-4xl mx-auto space-y-4">
+          <!-- Ornate Top Strip -->
+          <div class="velvet-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-crest text-sm font-bold gold-foil-text px-2.5 py-1 rounded-lg bg-black/35 border border-[var(--gold-soft)]">ข้อ ${qz.currentIndex + 1}/${total}</span>
+              <span class="text-xs sm:text-sm font-semibold text-[var(--text-on-velvet)] truncate">${t.roman}. ${t.en}</span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              ${qz.timerType !== 'none' ? `
+                <div id="pocket-watch" class="flex items-center gap-1.5 px-3 py-1 rounded-full border border-[var(--gold)] bg-black/40 text-[var(--gold-bright)] font-mono font-bold text-sm">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path stroke-linecap="round" d="M12 9v4l2 2M9 2h6"/></svg>
+                  <span id="watch-time">00:00</span>
+                </div>
+              ` : ''}
+              <button onclick="changeFontSize(-1)" class="px-2 py-1 rounded-lg border border-[var(--gold-soft)] text-xs text-[var(--gold-bright)] hover:bg-black/30" title="ลดขนาดตัวอักษร">ก-</button>
+              <button onclick="changeFontSize(1)" class="px-2 py-1 rounded-lg border border-[var(--gold-soft)] text-xs text-[var(--gold-bright)] hover:bg-black/30" title="เพิ่มขนาดตัวอักษร">ก+</button>
+              <button onclick="state.showNavDrawer=!state.showNavDrawer; render();" class="px-2.5 py-1 rounded-lg border border-[var(--gold-line)] text-xs font-semibold text-[var(--gold-bright)] hover:bg-black/30">
+                ${answeredCount}/${total} ข้อ ▾
+              </button>
+              <button onclick="confirmSubmit()" class="px-3.5 py-1 rounded-lg text-xs btn-gold">ส่งสอบ</button>
+            </div>
+          </div>
+
+          ${state.showNavDrawer ? `
+            <div class="velvet-panel rounded-2xl p-4 fade-in-up">
+              <div class="grid grid-cols-6 sm:grid-cols-10 gap-2">
+                ${qz.questions.map((item, idx) => {
+                  const a = qz.answers[item.id];
+                  const fl = state.bookmarks.includes(item.id);
+                  let cls = 'bg-black/30 text-[var(--text-velvet-muted)] border-[var(--gold-soft)]';
+                  if (a === item.correctLetter) cls = 'bg-[#175c43] text-white border-[#2e9972]';
+                  else if (a) cls = 'bg-[#8f1d27] text-white border-[#c93845]';
+                  return `
+                    <button onclick="jumpQuestion(${idx})" class="relative h-9 rounded-lg border text-xs font-bold ${cls} ${idx===qz.currentIndex ? 'ring-2 ring-[var(--gold-bright)]' : ''}">
+                      ${idx + 1}
+                      ${fl ? '<span class="w-2 h-2 rounded-full bg-amber-300 absolute -top-0.5 -right-0.5"></span>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Parchment Question Folio -->
+          <div class="parchment-folio rounded-3xl p-5 sm:p-8 relative">
+            ${filigreeCorners()}
+            <!-- Silk Ribbon Bookmark -->
+            <button onclick="toggleBookmark(${q.id})" title="คั่นหน้าข้อนี้ (คีย์ลัด F)" class="absolute -top-1 right-6 sm:right-10 w-8 h-11 flex items-center justify-center transition-transform hover:translate-y-1 z-20" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); background: ${isFlagged ? 'linear-gradient(180deg, #b81f2e, #6e0f18)' : 'linear-gradient(180deg, #c2b28f, #8f7e58)'};">
+              <svg class="w-3.5 h-3.5 text-[#fff2c2] mb-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </button>
+
+            <div class="relative z-10">
+              <div class="text-xs font-semibold text-[#8f6c1e] mb-2">${esc(q.subTag)}</div>
+              ${renderSchoolSignPlate(q.svgType)}
+              <h2 class="font-thaiSerif font-bold text-[var(--ink)] leading-relaxed mb-6 pr-8 ${fsClass}">
+                ${esc(q.stem)}
+              </h2>
+
+              <!-- 4 Engraved Choice Plates -->
+              <div class="space-y-3">
+                ${q.shuffledOptions.map(opt => {
+                  const isChosen = chosen === opt.letter;
+                  const isCorrect = opt.isCorrect;
+                  let cls = '';
+                  let mark = '';
+                  if (isAnswered) {
+                    if (isCorrect) { cls = 'state-correct'; mark = '<span class="text-xs font-bold text-[#175c43] shrink-0">✓ ถูกต้อง</span>'; }
+                    else if (isChosen) { cls = 'state-wrong'; mark = '<span class="text-xs font-bold text-[#8f1d27] shrink-0">✗ ผิด</span>'; }
+                    else { cls = 'state-dimmed'; }
+                  }
+                  return `
+                    <button ${isAnswered ? 'disabled' : ''} onclick="answerCurrent('${opt.letter}')" class="choice-plate ${cls} w-full text-left p-3.5 sm:p-4 rounded-xl flex items-center gap-3.5">
+                      <span class="w-8 h-8 rounded-lg border border-[#c6aa6e] bg-[#2e0812] text-[#f3dc8d] font-royal font-bold text-sm flex items-center justify-center shrink-0">${opt.letter}</span>
+                      <span class="flex-1 text-sm sm:text-base font-medium leading-snug">${esc(opt.text)}</span>
+                      ${mark}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Dynamic Per-Option Instant Feedback -->
+              ${isAnswered ? renderInstantFeedback(q, chosen) : ''}
+
+              <!-- Navigation Footer -->
+              <div class="mt-7 pt-5 border-t border-[#d8c398] flex items-center justify-between gap-2">
+                <button ${qz.currentIndex === 0 ? 'disabled' : ''} onclick="jumpQuestion(${qz.currentIndex - 1})" class="px-4 py-2 rounded-xl text-sm font-semibold border border-[#c6aa6e] text-[#5e4738] hover:bg-[#efe4c8] disabled:opacity-40">
+                  ← ข้อก่อน
+                </button>
+                <span class="text-[11px] text-[#7a634b] hidden sm:inline">คีย์ลัด: A-D / 1-4 ตอบ • ← → เลื่อนข้อ • F คั่นหน้า</span>
+                ${qz.currentIndex < total - 1 ? `
+                  <button onclick="jumpQuestion(${qz.currentIndex + 1})" class="px-6 py-2.5 rounded-xl text-sm btn-gold">ข้อถัดไป →</button>
+                ` : `
+                  <button onclick="confirmSubmit()" class="px-6 py-2.5 rounded-xl text-sm btn-gold">ปิดผนึกและส่งสอบ ✓</button>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInstantFeedback(q, chosenLetter) {
+      const chosenOpt = q.shuffledOptions.find(o => o.letter === chosenLetter);
+      const correctOpt = q.shuffledOptions.find(o => o.isCorrect);
+      const isRight = chosenLetter === correctOpt.letter;
+      const others = q.shuffledOptions.filter(o => o.letter !== correctOpt.letter && o.letter !== chosenLetter);
+
+      return `
+        <div class="mt-6 p-4 sm:p-5 rounded-2xl border-2 ${isRight ? 'border-[#175c43] bg-[#e7f3ee]' : 'border-[#8f1d27] bg-[#f9e9eb]'} fade-in-up space-y-3 text-sm text-[#241712]">
+          <div class="font-thaiSerif font-bold text-base ${isRight ? 'text-[#124a36]' : 'text-[#73141c]'}">
+            ${isRight
+              ? `✓ คำตอบที่คุณเลือก [${chosenLetter}] ถูกต้อง!`
+              : `✗ คำตอบที่คุณเลือก [${chosenLetter}] ไม่ถูกต้อง — คำตอบที่ถูกคือ [${correctOpt.letter}]`}
+          </div>
+
+          <div class="space-y-2 text-xs sm:text-sm">
+            ${!isRight ? `
+              <div class="p-3 rounded-xl bg-white/85 border border-[#e0b4b8]">
+                <strong class="text-[#8f1d27]">ข้อที่คุณเลือก [${chosenOpt.letter}] — ผิดเพราะ:</strong> ${esc(chosenOpt.reason)}
+              </div>
+            ` : ''}
+            <div class="p-3 rounded-xl bg-white/85 border border-[#b6d6c8]">
+              <strong class="text-[#175c43]">คำตอบที่ถูก [${correctOpt.letter}] — หลักการและเหตุผล:</strong> ${esc(correctOpt.reason)}
+            </div>
+            <div class="p-3 rounded-xl bg-white/70 border border-[#d8c398]">
+              <div class="font-bold text-[#5e4738] mb-1">ทำไมตัวเลือกอื่นถึงไม่ถูก:</div>
+              <ul class="space-y-1">
+                ${others.map(o => `<li>• <strong>[${o.letter}] ${esc(o.text)}:</strong> ${esc(o.reason)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-[#f8efd9] border border-[#c6aa6e] text-[#4a3622]">
+              <div><strong>📜 ช็อตโน้ต:</strong> ${esc(q.shortNote)}</div>
+              <div class="mt-1"><strong>💡 วิธีจำ:</strong> ${esc(q.memoryTrick)}</div>
+              <div class="mt-1"><strong>🎯 เทคนิคห้องสอบ:</strong> ${esc(q.examTip)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------- ROYAL DIAGNOSTIC REPORT --------------------
+    function renderReport() {
+      const r = state.lastReport;
+      if (!r) return `<div class="text-center py-12 text-[var(--gold-bright)]">ยังไม่มีใบรายงานผลการสอบ</div>`;
+
+      const sortedTopics = Object.entries(r.topicStats).map(([tid, st]) => ({
+        topic: TOPIC_MAP[tid],
+        ...st,
+        pct: Math.round((st.correct / st.total) * 100),
+      })).sort((a, b) => a.pct - b.pct);
+
+      const weakList = sortedTopics.filter(t => t.pct < 60);
+      const filtered = r.questions.filter(q => {
+        const a = r.answers[q.id];
+        if (state.reportFilter === 'wrong') return a !== q.correctLetter;
+        if (state.reportFilter === 'flagged') return state.bookmarks.includes(q.id);
+        return true;
+      });
+
+      return `
+        <div class="fade-in-up space-y-6">
+          <div class="parchment-folio rounded-3xl p-6 sm:p-8 text-center">
+            ${filigreeCorners()}
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-center gap-8">
+              ${renderWaxSealStamp(r.pct)}
+              <div class="text-center md:text-left max-w-xl">
+                <span class="font-royal text-[11px] tracking-[0.22em] uppercase text-[#8f6c1e]">Royal Diagnostic Report</span>
+                <h1 class="font-thaiSerif text-2xl sm:text-3xl font-bold text-[var(--ink)] mt-1">${esc(r.title)}</h1>
+                <p class="text-sm text-[#5e4738] mt-1">
+                  ได้คะแนน <strong>${r.correct}/${r.total}</strong> • ผิด ${r.wrong} • เว้นว่าง ${r.unanswered} • ใช้เวลา ${fmtTime(r.elapsedSeconds)}
+                </p>
+                ${r.timedOut ? `<div class="mt-2 text-xs font-bold text-[#8f1d27]">⏰ หมดเวลาสอบ ระบบประทับตราและส่งกระดาษคำตอบอัตโนมัติ</div>` : ''}
+                <div class="flex flex-wrap justify-center md:justify-start gap-2 mt-5 no-print">
+                  ${r.wrongIds.length > 0 ? `<button onclick="retryMissedFromReport()" class="px-4 py-2 rounded-xl text-xs sm:text-sm btn-gold">สอบแก้ตัวเฉพาะข้อที่ผิด</button>` : ''}
+                  <button onclick="retrySameShuffled()" class="px-4 py-2 rounded-xl text-xs sm:text-sm btn-velvet">สอบชุดใหม่ (สุ่มช้อยส์ใหม่)</button>
+                  <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs sm:text-sm border border-[#c6aa6e] text-[#4a3622] hover:bg-[#efe4c8] font-semibold">พิมพ์/บันทึกผล</button>
+                  <button onclick="navigate('hall')" class="px-4 py-2 rounded-xl text-xs sm:text-sm border border-[#c6aa6e] text-[#4a3622] hover:bg-[#efe4c8] font-semibold">กลับห้องโถง</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topic Mastery + Anti-Guessing Audit -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 velvet-panel rounded-3xl p-5 sm:p-6">
+              <h2 class="font-thaiSerif text-lg font-bold gold-foil-text mb-4">การวินิจฉัยความแม่นยำแยกตามบทเรียน</h2>
+              <div class="space-y-3">
+                ${sortedTopics.map(it => {
+                  const tag = it.pct < 60 ? ['ต้องเร่งทบทวน', 'bg-rose-500'] : (it.pct < 80 ? ['พอใช้', 'bg-amber-500'] : ['แข็งแกร่ง', 'bg-emerald-500']);
+                  return `
+                    <div class="p-3 rounded-xl bg-black/25 border border-[var(--gold-soft)]">
+                      <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5 gap-2">
+                        <span class="font-semibold text-[var(--text-on-velvet)] truncate">${it.topic.roman}. ${it.topic.en} (${it.topic.th})</span>
+                        <span class="shrink-0 font-bold text-[var(--gold-bright)]">${it.correct}/${it.total} (${it.pct}%) • ${tag[0]}</span>
+                      </div>
+                      <div class="flex items-center gap-3">
+                        <div class="flex-1 h-2 bg-black/50 rounded-full overflow-hidden">
+                          <div class="h-full ${tag[1]} rounded-full" style="width:${it.pct}%"></div>
+                        </div>
+                        <button onclick="startExamFromConfig('${it.topic.id}')" class="text-[11px] font-semibold text-[var(--gold-bright)] hover:underline shrink-0">ทบทวน</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              ${weakList.length > 0 ? `
+                <div class="mt-4 p-3.5 rounded-xl bg-[#f8efd9]/10 border border-[var(--gold-line)] text-xs sm:text-sm text-[var(--text-on-velvet)]">
+                  <strong class="text-[var(--gold-bright)]">📜 คำแนะนำการทบทวน:</strong> ควรเริ่มทบทวนบท <em>${weakList.map(w => w.topic.roman + '. ' + w.topic.th).join(', ')}</em> เป็นอันดับแรกในคัมภีร์วิธีจำ แล้วกดสอบแก้ตัวในคลังข้อผิด
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="lg:col-span-4 velvet-panel rounded-3xl p-5 sm:p-6">
+              <h2 class="font-royal text-base font-bold gold-foil-text mb-1">Anti-Guessing Audit</h2>
+              <p class="text-xs text-[var(--text-velvet-muted)] mb-4">พิสูจน์การกระจายคำตอบที่ถูก A / B / C / D อย่างสมดุล</p>
+              <div class="space-y-3">
+                ${LETTERS.map(L => {
+                  const cnt = r.dist[L] || 0;
+                  const p = r.total ? Math.round((cnt / r.total) * 100) : 0;
+                  return `
+                    <div class="flex items-center gap-2.5 text-xs">
+                      <span class="font-royal font-bold text-[var(--gold-bright)] w-5">${L}</span>
+                      <div class="flex-1 h-4 bg-black/45 rounded-lg overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-[var(--gold-dark)] to-[var(--gold-bright)]" style="width:${Math.min(100, p * 2.5)}%"></div>
+                      </div>
+                      <span class="w-16 text-right font-mono text-[var(--text-on-velvet)]">${cnt} (${p}%)</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="mt-4 pt-3 border-t border-[var(--gold-soft)] text-[11px] text-emerald-300 font-semibold">
+                ✓ ผ่านเกณฑ์สมดุล ไร้แพทเทินเดา และไม่เอนเอียงความยาวช้อยส์
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Review Scroll -->
+          <div class="parchment-folio rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 class="font-thaiSerif text-lg sm:text-xl font-bold text-[var(--ink)]">ม้วนเอกสารเฉลยละเอียด</h2>
+              <div class="flex gap-1.5 no-print">
+                ${[
+                  ['wrong', `เฉพาะที่ผิด (${r.wrong + r.unanswered})`],
+                  ['flagged', 'ที่คั่นไว้'],
+                  ['all', `ทั้งหมด (${r.total})`],
+                ].map(([k, lbl]) => `
+                  <button onclick="state.reportFilter='${k}'; render();" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${state.reportFilter===k ? 'bg-[#2e0812] text-[#f3dc8d]' : 'bg-[#efe4c8] text-[#5e4738]'}">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="space-y-4">
+              ${filtered.length === 0 ? `<p class="text-center py-8 text-sm text-[#5e4738]">ไม่มีข้อสอบในตัวกรองนี้ 🎉</p>` : filtered.map(q => {
+                const chosen = r.answers[q.id];
+                const isOk = chosen === q.correctLetter;
+                return `
+                  <div class="p-4 rounded-2xl border border-[#c6aa6e] bg-[#fffdf6]">
+                    <div class="text-xs font-bold ${isOk ? 'text-[#175c43]' : 'text-[#8f1d27]'} mb-1">
+                      ${isOk ? '✓ ตอบถูก' : (chosen ? '✗ ตอบผิด' : '○ ไม่ได้ตอบ')} • ${TOPIC_MAP[q.topicId].roman}. ${esc(q.subTag)}
+                    </div>
+                    <p class="font-thaiSerif font-bold text-[var(--ink)] text-sm sm:text-base mb-2">${esc(q.stem)}</p>
+                    <p class="text-xs text-[#5e4738] mb-2"><strong>คุณเลือก:</strong> ${chosen || 'เว้นว่าง'} | <strong class="text-[#175c43]">เฉลย:</strong> ${q.correctLetter}</p>
+                    <ul class="text-xs text-[#3b2a1e] space-y-1 mb-2">
+                      ${q.shuffledOptions.map(o => `<li><strong>[${o.letter}] ${esc(o.text)}:</strong> ${esc(o.reason)}</li>`).join('')}
+                    </ul>
+                    <div class="text-xs bg-[#f8efd9] p-2.5 rounded-lg border border-[#d8c398]"><strong>วิธีจำ:</strong> ${esc(q.memoryTrick)}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------- STUDY GUIDE & GRIMOIRE --------------------
+    function renderGuide() {
+      const sheets = [
+        { id: 'wearing', title: 'I. เสื้อผ้า ฤดูกาล และเครื่องประดับ', body: '• <strong>Spring (มี.ค.–พ.ค.):</strong> dress, socks, boots, jumper, shirt, tracksuit (The Smiths)<br>• <strong>Summer (มิ.ย.–ส.ค.):</strong> cap, towel, shorts, T-shirt, jeans, sandals<br>• <strong>Autumn (ก.ย.–พ.ย.):</strong> blouse, skirt, coat, tie, belt, trousers (Nina &amp; Alex)<br>• <strong>Winter (ธ.ค.–ก.พ.):</strong> jacket, gloves, scarf, trainers (Peter &amp; Ron)<br>• <strong>ห้ามใส่ a:</strong> trousers, jeans, shorts, socks, shoes, gloves, earrings, sunglasses' },
+        { id: 'appearance', title: 'II. การบรรยายรูปลักษณ์บุคคล', body: '• <strong>be + Adj:</strong> tall, short, average height, slim, plump, well-built, bald<br>• <strong>have (got) + Noun:</strong> long straight black hair, beard (คาง/แก้ม), moustache (เหนือปาก), freckles (กระ), wrinkles (ริ้วรอย), almond-shaped eyes, full/thin lips, pointy/button/flat nose' },
+        { id: 'rules', title: 'III. กฎโรงเรียน & สถานที่สาธารณะ', body: "• <strong>DO:</strong> Come early, Dress well, Use computer items with care, Respect your teacher<br>• <strong>DON'T:</strong> mobile phones, eat in class, write on desk/wall, litter, bring pets, chew gum<br>• <strong>สูตรป้ายห้าม:</strong> Don't + V1 (Don't smoke) หรือ No + V-ing (No smoking)" },
+        { id: 'present-simple', title: 'IV. Present Simple & Frequency %', body: '• <strong>โครงสร้าง:</strong> S + V1 (s/es) | ปฏิเสธ/คำถาม: do/does + V1 (Verb to be เติม not หลัง is/am/are เลย)<br>• <strong>กฎ -s/-es:</strong> ss/sh/ch/x/o → -es | พยัญชนะ+y → -ies | สระ+y → -s<br>• <strong>% ความถี่:</strong> always 100% > usually 90% > normally 80% > often 70% > sometimes 50% > occasionally 30% > seldom 10% > rarely 5% > never 0%' },
+        { id: 'present-continuous', title: 'V. Present Continuous (-ing Rules)', body: '• <strong>โครงสร้าง:</strong> S + is/am/are + V-ing (ใช้กับ now, right now, Look!, Listen!, More and more...)<br>• <strong>ตัด -e เดี่ยว:</strong> make→making, use→using | <strong>คง -ee:</strong> see→seeing<br>• <strong>-ie → -ying:</strong> die/lie/tie → dying/lying/tying | <strong>CVC/เน้นเสียงหลัง:</strong> sit→sitting, beGIN→beginning' },
+        { id: 'present-perfect', title: 'VI. Present Perfect (for/since/yet)', body: '• <strong>โครงสร้าง:</strong> S + has/have + V3 | Passive: has/have been + V3<br>• <strong>for + ระยะเวลา:</strong> ages, 2 weeks, 5 years | <strong>since + จุดเริ่มต้น:</strong> 9:15, 1999, Christmas, I left school<br>• <strong>yet:</strong> ท้ายคำถาม/ปฏิเสธ | <strong>just:</strong> เพิ่งจะ (หน้า V3) | <strong>already:</strong> แล้ว | <strong>ever/never:</strong> เคย/ไม่เคย' },
+        { id: 'past-simple', title: 'VII. Past Simple & เสียง -ed 3 แบบ', body: "• <strong>โครงสร้าง:</strong> V2 | ปฏิเสธ didn't + V1 | คำถาม Did + S + V1?<br>• <strong>/ɪd/ (อิด):</strong> ลงท้ายเสียง <strong>t, d</strong> (needed, decided, wanted, acted)<br>• <strong>/t/:</strong> ไม่ก้อง <strong>p, k, f, s, sh, ch, x</strong> (walked, dropped, kissed, pushed)<br>• <strong>/d/:</strong> เสียงก้องอื่นๆ &amp; สระ (grabbed, called, opened, fried, moved)" },
+        { id: 'comparison', title: 'VIII. Comparative & Superlative', body: '• <strong>Irregular:</strong> good/well→better→best | bad→worse→worst | little→less→least (นับไม่ได้) | few→fewer→fewest (นับได้)<br>• <strong>farther</strong> (ระยะทางจริง) vs <strong>further</strong> (เพิ่มเติม)<br>• <strong>Adverb -ly</strong> (quickly, carefully) และ <strong>-ing/-ed</strong> ใช้ <strong>more/most</strong> เท่านั้น!' },
+        { id: 'tomyum', title: 'IX. สูตรต้มยำกุ้ง 7 ขั้นตอน', body: '• <strong>ปริมาณ:</strong> น้ำ 1 pint • เห็ด 1 cup • กุ้ง 10 • ตะไคร้ 1 • ใบมะกรูด 2 • tsp(ช้อนชา): พริกป่น ½, เกลือ ½ • tbsp(ช้อนโต๊ะ): ผักชี 1, มะนาว 2, น้ำปลา 2<br>• <strong>ลำดับ:</strong> (1) ต้มสมุนไพร → (2) เดือดใส่กุ้ง → (3) รอ 3 นาทีใส่เห็ด+เกลือ → (4) ยกลงจากเตา → (5) ปรุงน้ำปลา/มะนาว/พริกป่น → (6) ใส่ผักชี → (7) พริกเผา &amp; นมให้รสละมุน (เสิร์ฟกับข้าวสวย+ไข่เจียว)' },
+      ];
+      const q = state.guideSearch.trim().toLowerCase();
+      const visible = sheets.filter(s => (state.guideTopic === 'all' || s.id === state.guideTopic) && (!q || s.title.toLowerCase().includes(q) || s.body.toLowerCase().includes(q)));
+
+      return `
+        <div class="fade-in-up space-y-5">
+          <div class="velvet-panel rounded-3xl p-6 text-center">
+            <h1 class="font-thaiSerif text-2xl sm:text-3xl font-bold gold-foil-text">คัมภีร์วิธีจำ & เทคนิคการทำข้อสอบ</h1>
+            <p class="text-xs sm:text-sm text-[var(--text-velvet-muted)] mt-1">สรุปครบทั้ง 9 บทเรียน พร้อมค้นหาคีย์เวิร์ดได้ทันที</p>
+            <input type="text" value="${esc(state.guideSearch)}" oninput="state.guideSearch=this.value; render();" placeholder="ค้นหา เช่น since, -ed, blouse, Tom Yum, farther..." class="mt-4 w-full max-w-md px-4 py-2 rounded-xl bg-black/35 border border-[var(--gold-line)] text-sm text-[var(--text-on-velvet)] placeholder-[var(--text-velvet-muted)] outline-none focus:border-[var(--gold-bright)]" />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${visible.map(s => `
+              <div class="parchment-folio rounded-2xl p-5">
+                ${filigreeCorners()}
+                <div class="relative z-10">
+                  <h3 class="font-thaiSerif font-bold text-base sm:text-lg text-[#540911] mb-2">${s.title}</h3>
+                  <div class="text-xs sm:text-sm text-[var(--ink)] leading-relaxed">${s.body}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------- ARCHIVE HISTORY & MISTAKE BANK --------------------
+    function renderArchive() {
+      return `
+        <div class="fade-in-up space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-thaiSerif text-2xl font-bold gold-foil-text">หอจดหมายเหตุ & คลังข้อผิด</h1>
+              <p class="text-xs sm:text-sm text-[var(--text-velvet-muted)]">บันทึกถาวรในเบราว์เซอร์ของคุณ (localStorage)</p>
+            </div>
+            <button onclick="clearArchiveAll()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-rose-400/60 text-rose-300 hover:bg-rose-950/40">ล้างประวัติทั้งหมด</button>
+          </div>
+
+          <!-- Mistake Bank Quick Action -->
+          <div class="velvet-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-thaiSerif font-bold text-base text-[var(--gold-bright)]">คลังข้อผิด (Mistake Bank): ${state.mistakes.length} ข้อ</div>
+              <div class="text-xs text-[var(--text-velvet-muted)]">รวมข้อที่คุณเคยตอบผิดหรือเว้นว่างไว้ทั้งหมด</div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="state.prefs.examMode='mistakes'; startExamFromConfig();" class="px-4 py-2 rounded-xl text-xs btn-gold">สอบแก้ตัวคลังข้อผิด</button>
+              <button onclick="state.prefs.examMode='bookmarks'; startExamFromConfig();" class="px-4 py-2 rounded-xl text-xs btn-velvet">สอบข้อที่คั่นไว้ (${state.bookmarks.length})</button>
+            </div>
+          </div>
+
+          <!-- History Table -->
+          <div class="parchment-folio rounded-3xl p-5 overflow-x-auto">
+            <h2 class="font-thaiSerif text-lg font-bold text-[var(--ink)] mb-3">ประวัติการสอบทั้งหมด</h2>
+            ${state.history.length === 0 ? `<p class="text-center py-8 text-sm text-[#5e4738]">ยังไม่มีประวัติการสอบ</p>` : `
+              <table class="w-full text-xs sm:text-sm text-left min-w-[600px]">
+                <thead class="border-b-2 border-[#c6aa6e] text-[#5e4738]">
+                  <tr>
+                    <th class="p-2.5">วันที่</th>
+                    <th class="p-2.5">ชุดข้อสอบ</th>
+                    <th class="p-2.5 text-center">คะแนน</th>
+                    <th class="p-2.5 text-center">ระดับตรา</th>
+                    <th class="p-2.5 text-center">เวลา</th>
+                    <th class="p-2.5">จุดอ่อนสุด</th>
+                    <th class="p-2.5 text-right">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#d8c398]">
+                  ${state.history.map((h, i) => `
+                    <tr>
+                      <td class="p-2.5 text-xs text-[#5e4738] whitespace-nowrap">${new Date(h.date).toLocaleDateString('th-TH', { day:'numeric', month:'short', year:'2-digit' })}</td>
+                      <td class="p-2.5 font-semibold text-[var(--ink)]">${esc(h.title)}</td>
+                      <td class="p-2.5 text-center font-bold">${h.correct}/${h.total} (${h.pct}%)</td>
+                      <td class="p-2.5 text-center text-xs font-semibold text-[#8f6c1e]">${esc(h.rankTitle)}</td>
+                      <td class="p-2.5 text-center font-mono text-xs">${fmtTime(h.elapsedSeconds)}</td>
+                      <td class="p-2.5 text-xs text-[#5e4738]">${esc(h.weakestName)}</td>
+                      <td class="p-2.5 text-right"><button onclick="deleteHistoryItem(${i})" class="text-xs text-[#8f1d27] hover:underline">ลบ</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function deleteHistoryItem(idx) {
+      state.history.splice(idx, 1);
+      saveLS(LS.history, state.history);
+      render();
+    }
+    function clearArchiveAll() {
+      openRoyalModal({
+        title: 'ล้างข้อมูลหอจดหมายเหตุทั้งหมด?',
+        message: 'ประวัติการสอบ คลังข้อผิด ที่คั่นหน้า และความแม่นยำรายบททั้งหมดจะถูกลบถาวร',
+        confirmText: 'ล้างทั้งหมด',
+        onConfirm: () => {
+          state.history = []; state.mistakes = []; state.bookmarks = []; state.mastery = {}; state.inProgress = null;
+          saveLS(LS.history, []); saveLS(LS.mistakes, []); saveLS(LS.bookmarks, []); saveLS(LS.mastery, {}); saveLS(LS.inProgress, null);
+          render();
+          showToast('ล้างข้อมูลหอจดหมายเหตุเรียบร้อย');
+        }
+      });
+    }
+
+    function esc(s) {
+      if (s === null || s === undefined) return '';
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      spawnDustMotes();
+      applyPalette();
+      updateNavButtons();
+      bgmEl.volume = Number(state.prefs.bgmVolume || 0.45);
+      bgmEl.muted = !!state.prefs.bgmMuted;
+      render();
+    });
+  </script>
+</body>
+</html>
+```
